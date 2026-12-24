@@ -17,13 +17,15 @@
     "./test/commands": "./test/commands.ts"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit"
+    "build": "tes-tsc tsconfig.build.json",
+    "typecheck": "tes-tsc"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "vue": "^3.5.45"
+    "@teselia/typecheck": "workspace:*",
+    "typescript": "~6.0.3",
+    "vue": "^3.5.48"
   }
 }
