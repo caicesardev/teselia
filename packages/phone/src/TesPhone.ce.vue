@@ -94,11 +94,10 @@
 </template>
 
 <script setup lang="ts">
-import { useAnnouncer, useCustomStates, useImplicitSubmission } from '@teselia/shared'
+import { useAnnouncer, useCustomStates, useImplicitSubmission, useLocale } from '@teselia/shared'
 import { useHost, useTemplateRef } from 'vue'
 import { useCountryCombobox } from './composables/use-country-combobox'
 import { useCountryList } from './composables/use-country-list'
-import { useLocale } from './composables/use-locale'
 import { useNumberField } from './composables/use-number-field'
 import { usePublicEvents, watchCountryChanges } from './composables/use-public-events'
 import { useValidation } from './composables/use-validation'

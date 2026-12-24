@@ -1,3 +1,6 @@
+export { toAsciiDigits } from './ascii-digits'
+export { canonicalLocale, resolveLocale } from './locale'
 export { type Announcer, useAnnouncer } from './use-announcer'
 export { useCustomStates } from './use-custom-states'
 export { useImplicitSubmission } from './use-implicit-submission'
+export { useLocale } from './use-locale'

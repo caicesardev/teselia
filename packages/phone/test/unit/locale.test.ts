@@ -1,5 +1,6 @@
+import { resolveLocale } from '@teselia/shared'
 import { describe, expect, it } from 'vitest'
-import { resolveDefaultCountry, resolveLocale } from '../../src/core/locale'
+import { resolveDefaultCountry } from '../../src/core/locale'
 
 describe('resolveLocale', () => {
   it('uses the first candidate that is a valid language tag', () => {

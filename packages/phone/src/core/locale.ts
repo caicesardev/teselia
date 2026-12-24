@@ -1,15 +1,6 @@
+import { canonicalLocale } from '@teselia/shared'
 import { isSupportedCountry } from 'libphonenumber-js/min'
 import type { CountryCode } from './countries'
-
-const LAST_RESORT_LOCALE = 'en'
-
-export function resolveLocale(candidates: ReadonlyArray<string | null | undefined>): string {
-  for (const candidate of candidates) {
-    const locale = canonicalLocale(candidate)
-    if (locale) return locale
-  }
-  return LAST_RESORT_LOCALE
-}
 
 export interface DefaultCountryOptions {
   defaultCountry?: string | null
@@ -30,15 +21,6 @@ export function resolveDefaultCountry(options: DefaultCountryOptions): CountryCo
   if (isAllowed(candidate)) return candidate
 
   return normalizeCountryList(options.preferredCountries).find(isAllowed) ?? ''
-}
-
-function canonicalLocale(candidate: string | null | undefined): string | undefined {
-  if (!candidate?.trim()) return undefined
-  try {
-    return Intl.getCanonicalLocales(candidate.trim())[0]
-  } catch {
-    return undefined
-  }
 }
 
 function regionOfLanguage(language: string | null | undefined): CountryCode | '' {
