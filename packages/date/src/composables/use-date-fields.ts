@@ -1,12 +1,13 @@
 import { type ComputedRef, computed, watchEffect } from 'vue'
 import {
   type FieldName,
+  fieldNameAsLabel,
+  fieldNameInSentence,
   fieldsInLocaleOrder,
   fieldsInOrder,
   isFieldOrder,
-  localizedFieldName,
 } from '../core/date-fields'
-import type { TesDateProps } from '../props'
+import type { ResolvedTesDateProps } from '../props'
 
 export interface DateField {
   name: FieldName
@@ -14,7 +15,7 @@ export interface DateField {
   autofill: string | undefined
 }
 
-export function useDateFields(props: TesDateProps, locale: ComputedRef<string>): ComputedRef<DateField[]> {
+export function useDateFields(props: ResolvedTesDateProps, locale: ComputedRef<string>) {
   if (import.meta.env.DEV) {
     watchEffect(() => {
       if (props.order !== undefined && !isFieldOrder(props.order)) {
@@ -23,20 +24,23 @@ export function useDateFields(props: TesDateProps, locale: ComputedRef<string>):
     })
   }
 
-  const names = computed(() =>
+  const order = computed(() =>
     isFieldOrder(props.order) ? fieldsInOrder(props.order) : fieldsInLocaleOrder(locale.value),
   )
 
-  function labelOf(name: FieldName): string {
-    const overrides = { day: props.textDay, month: props.textMonth, year: props.textYear }
-    return overrides[name] ?? localizedFieldName(name, locale.value)
-  }
+  const customNames = computed(() => ({ day: props.textDay, month: props.textMonth, year: props.textYear }))
 
-  return computed(() =>
-    names.value.map((name) => ({
+  const fields = computed<DateField[]>(() =>
+    order.value.map((name) => ({
       name,
-      label: labelOf(name),
+      label: customNames.value[name] ?? fieldNameAsLabel(name, locale.value),
       autofill: props.autocomplete === 'bday' ? `bday-${name}` : undefined,
     })),
   )
+
+  function nameInSentence(name: FieldName): string {
+    return customNames.value[name] ?? fieldNameInSentence(name, locale.value)
+  }
+
+  return { order, fields, nameInSentence }
 }

@@ -30,8 +30,12 @@ export function fieldsInLocaleOrder(locale: string): readonly FieldName[] {
     .filter(isFieldName)
 }
 
-export function localizedFieldName(field: FieldName, locale: string): string {
-  const name = new Intl.DisplayNames(locale, { type: 'dateTimeField' }).of(field) ?? field
+export function fieldNameInSentence(field: FieldName, locale: string): string {
+  return new Intl.DisplayNames(locale, { type: 'dateTimeField' }).of(field) ?? field
+}
+
+export function fieldNameAsLabel(field: FieldName, locale: string): string {
+  const name = fieldNameInSentence(field, locale)
   return SCRIPT_WITHOUT_SENTENCE_CASE.test(name) ? name : capitalized(name, locale)
 }
 

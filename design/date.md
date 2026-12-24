@@ -235,7 +235,7 @@ Three native text fields. `Tab` and `Shift+Tab` move between them, `Enter` submi
 - [ ] Everything in §3 "In" is implemented.
 - [x] The autofill spike is done and D9 is decided.
 - [ ] Phone and OTP still pass all their tests after the shared code extraction.
-- [ ] Unit tests cover leap years, days per month, limits, paste formats, orders and digit normalization.
+- [x] Unit tests cover leap years, days per month, limits, paste formats, orders and digit normalization.
 - [ ] Browser tests cover typing, paste, focus, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
 - [ ] axe reports zero violations in every rendered state.
 - [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page.
