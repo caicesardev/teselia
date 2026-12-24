@@ -419,7 +419,7 @@ Manual testing:
 | What | Browser | Result |
 | --- | --- | --- |
 | Choosing with the native picker | Chromium, Firefox, WebKit (Windows) | Passed, with a script on the demo of this page. |
-| Dropping files and folders | Chromium (Windows) | Passed, with a script. Not tested yet by hand from the file explorer. |
+| Dropping files and folders | Brave, Firefox, Edge (Windows) | Passed, by hand from the file explorer. |
 | Keyboard only | Chromium, Firefox (Windows) | Passed, with real key presses sent by a script. |
 | 200% and 400% zoom, 320px width, text spacing | Chromium | Passed. Checked at 640px and 320px wide (the width 200% and 400% zoom leave on a 1280px screen) and with the WCAG 1.4.12 text spacing override: nothing in the component is clipped or goes out of the page. |
 | High contrast mode | Edge (Windows) | Not tested yet. Passed in Chromium with emulated `forced-colors`. |
