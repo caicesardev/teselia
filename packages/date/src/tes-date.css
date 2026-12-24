@@ -1,0 +1,49 @@
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--_space) / 2);
+}
+
+.label {
+  font-weight: 500;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_space);
+}
+
+.segment {
+  display: grid;
+  gap: calc(var(--_space) / 2);
+}
+
+.segment label {
+  color: var(--_muted);
+  font-size: 0.875em;
+}
+
+input {
+  box-sizing: border-box;
+  inline-size: calc(2ch + 2 * 0.75rem + 1ch);
+  min-block-size: var(--_control-height);
+  margin: 0;
+  padding: 0 0.75rem;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: inherit;
+  font: inherit;
+  font-size: max(1em, 16px);
+  font-variant-numeric: tabular-nums;
+}
+
+input.year {
+  inline-size: calc(4ch + 2 * 0.75rem + 1ch);
+}
+
+input:focus-visible {
+  outline: 2px solid var(--_focus);
+  outline-offset: 2px;
+}
