@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| **Status** | Draft, waiting for the maintainer's review |
+| **Status** | Approved on 2026-12-24 |
 | **Date** | 2026-12-24 |
-| **Target release** | `1.0.0`, to be dated after the review |
+| **Target release** | `1.0.0` on 2027-01-20 |
 | **Custom element** | `<tes-date>` |
 
 An accessible input for a date people already know or can read from a document: a date of birth, the expiry date of an ID card, the date of an invoice. It is a group of three short text fields (day, month and year) that submits one ISO date to any native `<form>`.
