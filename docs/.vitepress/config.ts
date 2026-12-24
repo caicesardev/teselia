@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig, postcssIsolateStyles } from 'vitepress'
 
-const isTeseliaElement = (tag: string): boolean => tag.startsWith('tes-')
+const isTeseliaElement = (tag: string): boolean => tag.startsWith('tes-') || tag.startsWith('spike-')
 
 const phoneSource = fileURLToPath(new URL('../../packages/phone/src/index.ts', import.meta.url))
 const otpSource = fileURLToPath(new URL('../../packages/otp/src/index.ts', import.meta.url))
