@@ -77,7 +77,7 @@ teselia/
     ├── phone/              # @teselia/phone (published)
     ├── otp/                # @teselia/otp (published)
     ├── password/           # @teselia/password (published, light DOM: see design/password.md D2)
-    ├── date/               # @teselia/date (in development)
+    ├── date/               # @teselia/date (published)
     ├── shared/             # @teselia/shared (private, bundled into each component)
     └── typecheck/          # @teselia/typecheck (private, TypeScript 7.1 and `tes-tsc`)
 ```
@@ -130,7 +130,7 @@ Summary: `<tes-password>`, a native `<input>` in the **light DOM** (not shadow D
 
 Accessible input for a date people already know. **`design/date.md` is the source of truth.**
 
-Summary: `<tes-date>`, three text fields (day, month, year) in the shadow DOM, no calendar. Field order and names come from the page language through `Intl`, always Gregorian. The value is `YYYY-MM-DD`. Focus never moves by itself, and two-digit years are an error. In development, target `1.0.0` on 2027-01-20.
+Summary: `<tes-date>`, three text fields (day, month, year) in the shadow DOM, no calendar. Field order and names come from the page language through `Intl`, always Gregorian. The value is `YYYY-MM-DD`. Focus never moves by itself, and two-digit years are an error. **Released `1.0.0` on 2026-12-24**, ahead of the 2027-01-20 target, together with `@teselia/phone` `1.0.4`, `@teselia/otp` `1.0.3` and `@teselia/password` `1.0.2`. Manual testing with NVDA, high contrast in Edge and Safari on iOS is still pending (#170), and VoiceOver too (#27).
 
 **Before any release, run `pnpm pack` in each component** to catch packing errors: the first `pnpm release` for these versions failed because `@teselia/shared` had no `version` for `workspace:*` (#107).
 
@@ -143,7 +143,7 @@ Summary: `<tes-date>`, three text fields (day, month, year) in the shadow DOM, n
 - Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`...).
 - Code style: self-documenting code with minimal or no comments. Prefer clear names and small functions; comment only a non-obvious *why* that code cannot express.
 - `main` is protected: every change lands through a pull request (squash merge only), and the `Verify` CI check (typecheck, builds, tests in Chromium/Firefox/WebKit) must pass with the branch up to date.
-- Roadmaps: phone #31 / `v1.0.0`, otp #84 / `otp v1.0.0` and password #126 / `password v1.0.0`, all done; date #172 / `date v1.0.0`, in progress. Pick the next open issue from the current roadmap, in order; when there is none, ask what comes next.
+- Roadmaps: phone #31 / `v1.0.0`, otp #84 / `otp v1.0.0` and password #126 / `password v1.0.0`, all done; date #172 / `date v1.0.0`, released, with only the manual testing left (#170). Pick the next open issue from the current roadmap, in order; when there is none, ask what comes next.
 - Branching: trunk-based. `main` is the only long-lived branch and is always releasable. Work happens in short-lived branches named after the change (`feat/phone-combobox`, `chore/monorepo-scaffold`), merged into `main` through a pull request with squash merge. No `dev` branch.
 - **Two TypeScript versions, on purpose.** `packages/typecheck` holds TypeScript 7.1 and Vue's `@vue/content-mapper` (an alpha, pinned exactly) and offers `tes-tsc [tsconfig]`, which checks types and emits the declarations, `.vue` files included. Everything else stays on `~6.0`: `@vue/compiler-sfc` reads imported prop types through the JavaScript API that TypeScript 7 no longer has, so the builds fail with it.
   - Every package that uses Vue lists `typescript: ~6.0.3` itself. Without it, pnpm gives Vue the 7.1 copy and the build breaks.
