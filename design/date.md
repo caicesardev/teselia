@@ -76,7 +76,7 @@ This document records the decisions taken before writing code, the options that 
 - **No `maxlength`** (OTP D4): it cuts pasted text before the component sees it. Normalization cuts instead.
 - A rejected key is announced once typing pauses, `text-invalid-character`, like in OTP.
 - `3` and `03` are both valid. The fields never rewrite what was typed; only the value is padded.
-- **Pasting a whole date fills the three fields**, from any of them. ISO dates (`1990-12-25`) are always year, month, day. Dates with separators (`25/12/1990`, `25.12.1990`) follow the order of the fields. Anything ambiguous or incomplete is treated as a paste into the current field.
+- **Pasting a whole date fills the three fields**, from any of them. ISO dates (`1990-12-25`) are always year, month, day. Dates with separators (`25/12/1990`, `25.12.1990`) follow the order of the fields. If only one reading is a real date, as in `12/25/1990`, that one wins. Anything ambiguous or incomplete is treated as a paste into the current field. The date it filled in is announced in full, so people can check the day and the month.
 
 **Month names are out of v1.** GOV.UK recommends accepting "january" or "jan", because in its research people typed names and then got an error. Here a letter is rejected and explained while typing, not after submitting, and phones show a numeric keypad. Accepting them needs names and abbreviations per language, so it can come in `1.x` if people ask.
 
@@ -110,7 +110,8 @@ One message at a time, checked in this order:
 
 - `{fields}` is joined with `Intl.ListFormat`, and `{min}` and `{max}` are formatted with `Intl.DateTimeFormat`, both in the page language.
 - **Errors wait until focus leaves the group.** Moving from day to month must not say that the month is missing.
-- `focus()` and the validity anchor go to the first marked field.
+- `focus()` and the validity anchor go to the first marked field. The anchor is enough for submit and `reportValidity()`: the three browser engines focus it, also inside the shadow root.
+- The browser's own validation bubble is kept, like in phone and OTP: it is part of what moves focus to the field.
 - `setCustomValidity` errors are cleared by the next edit, like in OTP (D6).
 
 ### D9. Autofill
@@ -232,14 +233,14 @@ Three native text fields. `Tab` and `Shift+Tab` move between them, `Enter` submi
 
 ### Definition of done for `1.0.0`
 
-- [ ] Everything in §3 "In" is implemented.
+- [x] Everything in §3 "In" is implemented.
 - [x] The autofill spike is done and D9 is decided.
 - [ ] Phone and OTP still pass all their tests after the shared code extraction.
 - [x] Unit tests cover leap years, days per month, limits, paste formats, orders and digit normalization.
-- [ ] Browser tests cover typing, paste, focus, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
-- [ ] axe reports zero violations in every rendered state.
+- [x] Browser tests cover typing, paste, focus, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
+- [x] axe reports zero violations in every rendered state.
 - [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page.
-- [ ] Bundle size measured and published in the README and docs.
+- [x] Bundle size measured and published in the README and docs.
 - [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
 - [ ] `@teselia/date@1.0.0` published to npm (only after explicit approval).
 
