@@ -48,8 +48,8 @@ const components = [
     name: 'Date',
     tag: '<tes-date>',
     link: '/date',
-    status: 'In development',
-    released: false,
+    status: 'v1.0',
+    released: true,
     summary: 'Input for a date people already know, such as a date of birth. Three fields in the order of the page language.',
   },
 ]

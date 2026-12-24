@@ -1,5 +1,11 @@
 # @teselia/password
 
+## 1.0.2
+
+### Patch Changes
+
+- ff13212: Update the Vue version bundled in the CDN build to 3.5.48.
+
 ## 1.0.1
 
 ### Patch Changes
