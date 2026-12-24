@@ -111,26 +111,6 @@ form.addEventListener('submit', async (event) => {
 })
 ```
 
-### Files dropped outside the field
-
-If somebody misses the field, the file goes to the page, and what happens next depends on the browser: Chromium opens it in a new tab, but **Firefox replaces the page with the file**, and what was typed in the form can be lost. The component does not change how the rest of your page behaves, so add this once to pages with a drop area:
-
-```js
-function ignoreStrayFile(event) {
-  const carriesFiles = event.dataTransfer?.types.includes('Files')
-  const overFileInput = event.target.closest?.('input[type="file"]')
-  if (event.defaultPrevented || overFileInput || !carriesFiles) return
-
-  event.preventDefault()
-  event.dataTransfer.dropEffect = 'none'
-}
-
-window.addEventListener('dragover', ignoreStrayFile)
-window.addEventListener('drop', ignoreStrayFile)
-```
-
-`<tes-file>` and native file inputs keep accepting files. The demo on this page uses the same code.
-
 ### Vue
 
 Tell the Vue compiler that `tes-` tags are custom elements:
@@ -423,7 +403,7 @@ It also adapts to Windows high contrast mode (`forced-colors`), has no animation
 
 - **External labels do not reach the inner button.** A `<label for>` or `aria-labelledby` outside the component names the element but not the group inside its shadow root. Use the `label` attribute, and `hint` instead of `aria-describedby`.
 - **Going back in history can empty the list.** Only Chromium gives the files back when the page has to load again. Firefox does not restore any file field, and Safari only restores the native one.
-- **Files dropped outside the component** belong to the page. Chromium opens them in a new tab, but Firefox replaces the page. See [how to prevent it](#files-dropped-outside-the-field). Safari is not checked.
+- **Files dropped outside the component** belong to the page. Chromium opens them in a new tab, but Firefox replaces the page with the file, and what was typed in the form can be lost. Safari is not checked.
 - **"Required" is part of the description.** The ARIA attributes for required and invalid fields do not apply to buttons, so screen readers read a text instead.
 
 ### Testing

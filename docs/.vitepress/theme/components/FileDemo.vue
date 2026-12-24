@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { ref } from 'vue'
 
 const multiple = ref(true)
 const limited = ref(true)
@@ -62,20 +62,4 @@ function clearSubmittedData(): void {
   names.value = []
   submitted.value = ''
 }
-
-function ignoreStrayFile(event: DragEvent): void {
-  if (event.defaultPrevented || !event.dataTransfer?.types.includes('Files')) return
-  event.preventDefault()
-  event.dataTransfer.dropEffect = 'none'
-}
-
-onMounted(() => {
-  window.addEventListener('dragover', ignoreStrayFile)
-  window.addEventListener('drop', ignoreStrayFile)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('dragover', ignoreStrayFile)
-  window.removeEventListener('drop', ignoreStrayFile)
-})
 </script>
