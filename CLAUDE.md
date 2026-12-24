@@ -132,6 +132,12 @@ Accessible input for a date people already know. **`design/date.md` is the sourc
 
 Summary: `<tes-date>`, three text fields (day, month, year) in the shadow DOM, no calendar. Field order and names come from the page language through `Intl`, always Gregorian. The value is `YYYY-MM-DD`. Focus never moves by itself, and two-digit years are an error. **Released `1.0.0` on 2026-12-24**, ahead of the 2027-01-20 target, together with `@teselia/phone` `1.0.4`, `@teselia/otp` `1.0.3` and `@teselia/password` `1.0.2`. Manual testing with NVDA, high contrast in Edge and Safari on iOS is still pending (#170), and VoiceOver too (#27).
 
+## Fifth component: `@teselia/file`
+
+Accessible field to attach files to a form. **`design/file.md` is the source of truth.**
+
+Summary: `<tes-file>`, a real button in front of a hidden native file input, an optional drop area and a list with a "Remove" button per file. Choosing again adds instead of replacing. A file with a problem stays in the list with its error and blocks the submission. It does not upload anything. In development, target `1.0.0` on 2027-01-27.
+
 **Before any release, run `pnpm pack` in each component** to catch packing errors: the first `pnpm release` for these versions failed because `@teselia/shared` had no `version` for `workspace:*` (#107).
 
 **Tests and docs run the source, not `dist`.** Builds set `build.cssTarget` from `scripts/build-targets.ts` (the supported browsers), and `scripts/check-built-css.mjs` fails the build if `light-dark()` is lowered: until phone 1.0.2, otp 1.0.1 and password 1.0.0, every published build shipped with invalid colors because of that. Before a release, also load the built IIFE in a plain HTML page and look at it.
