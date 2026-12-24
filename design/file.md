@@ -106,7 +106,7 @@ This document records the decisions taken before writing code, the options that 
 - When a drop cannot be used at all, nothing is added and a **visible notice** says why, until the next action:
   - Several files without `multiple`: "Only one file can be added". Keeping the first one would be a guess.
   - A folder: "Folders cannot be added". Browsers deliver a folder as a file with no type and no content, so it has to be detected through `webkitGetAsEntry()`. Files dropped together with it are added.
-- A drop outside the component belongs to the page. ✅ Checked in Chromium: the file opens in a new tab and the form keeps its data.
+- A drop outside the component belongs to the page. ✅ Checked: Chromium opens the file in a new tab and the form keeps its data, but Firefox replaces the page. The component does not touch the rest of the page, so the docs give a snippet that prevents it, and the demo uses it.
 
 ### D9. Removing
 
@@ -295,5 +295,5 @@ This document records the decisions taken before writing code, the options that 
 ## 7. Open questions
 
 1. **Does Safari on iOS give a type to a HEIC photo, or convert it to JPEG?** D6 accepts it either way, but the docs should say what the server receives.
-2. **Do Firefox and Safari also open a file dropped outside in a new tab?** Only Chromium is checked (D8). If one of them replaces the page, the docs get a snippet to prevent it.
+2. **What does Safari do with a file dropped outside?** ✅ Answered for Chromium (new tab) and Firefox (replaces the page), and the docs have a snippet to prevent it (D8). Safari on macOS is not checked.
 3. **Folders in Safari.** Automated tests can only drop a real folder in Chromium. ✅ Checked by hand from the file explorer in Brave, Firefox and Edge. Safari on macOS is not checked.

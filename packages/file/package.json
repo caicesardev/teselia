@@ -1,6 +1,6 @@
 {
   "name": "@teselia/file",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Accessible field to attach files to a form, shipped as a framework-agnostic Web Component. A translatable button, an optional drop area and a list of files that can be removed one by one. WCAG 2.2 AA by default.",
   "keywords": [
     "file",
