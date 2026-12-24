@@ -2,10 +2,6 @@
 
 Accessible field to attach files to a form, such as a CV or the photos of a damaged parcel. It has a translatable button, an optional drop area and a list where files can be removed one by one.
 
-::: warning In development
-`@teselia/file` is not published yet. Version `1.0.0` is planned for **January 27, 2027**, and the installation steps below will work from then on. The demo is the current build.
-:::
-
 Design decisions and the full accessibility specification are in the [design document](https://github.com/caicesardev/teselia/blob/main/design/file.md).
 
 ## Demo
@@ -407,7 +403,7 @@ It also adapts to Windows high contrast mode (`forced-colors`), has no animation
 
 - **External labels do not reach the inner button.** A `<label for>` or `aria-labelledby` outside the component names the element but not the group inside its shadow root. Use the `label` attribute, and `hint` instead of `aria-describedby`.
 - **Going back in history can empty the list.** Only Chromium gives the files back when the page has to load again. Firefox does not restore any file field, and Safari only restores the native one.
-- **Files dropped outside the component** belong to the page. Chromium opens them in a new tab, and the form keeps its data.
+- **Files dropped outside the component** belong to the page. Chromium opens them in a new tab, but Firefox replaces the page with the file, and what was typed in the form can be lost. Safari is not checked.
 - **"Required" is part of the description.** The ARIA attributes for required and invalid fields do not apply to buttons, so screen readers read a text instead.
 
 ### Testing

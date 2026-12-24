@@ -56,8 +56,8 @@ const components = [
     name: 'File',
     tag: '<tes-file>',
     link: '/file',
-    status: 'In development',
-    released: false,
+    status: 'v1.0',
+    released: true,
     summary: 'Field to attach files to a form. A translatable button, an optional drop area and a list to remove files one by one.',
   },
 ]
