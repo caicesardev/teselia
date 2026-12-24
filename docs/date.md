@@ -2,10 +2,6 @@
 
 Accessible input for a date people already know or can read from a document, such as a date of birth or the expiry date of an ID card. It is three short text fields, with no calendar.
 
-::: warning In development
-`@teselia/date` is not published yet. Version `1.0.0` is planned for **January 20, 2027**. This page describes that version.
-:::
-
 Design decisions and the full accessibility specification are in the [design document](https://github.com/caicesardev/teselia/blob/main/design/date.md).
 
 ## Demo
@@ -404,6 +400,17 @@ It also adapts to Windows high contrast mode (`forced-colors`), has no animation
 
 ### Testing
 
-Every change runs the automated suite in Chromium, Firefox and WebKit: typing, pasting through the real clipboard, input methods, focus, screen reader attributes and announcements, every error message, form submission and reset, contrast of the default colors in both themes, high contrast, right-to-left pages, narrow containers, text spacing, and an [axe-core](https://github.com/dequelabs/axe-core) scan. Manual testing with assistive technology and real devices is still to be done, before version `1.0.0`.
+Every change runs the automated suite in Chromium, Firefox and WebKit: typing, pasting through the real clipboard, input methods, focus, screen reader attributes and announcements, every error message, form submission and reset, contrast of the default colors in both themes, high contrast, right-to-left pages, narrow containers, text spacing, and an [axe-core](https://github.com/dequelabs/axe-core) scan.
+
+Manual testing:
+
+| What | Browser | Result |
+| --- | --- | --- |
+| Keyboard only | Chromium, Firefox (Windows) | Passed, with real key presses sent by a script. |
+| 200% and 400% zoom, 320px width, text spacing | Chromium | Passed. Checked at 640px and 320px wide (the width 200% and 400% zoom leave on a 1280px screen) and with the WCAG 1.4.12 text spacing override: nothing clipped and no horizontal scroll. |
+| High contrast mode | Edge (Windows) | Not tested yet. Passed in Chromium with emulated `forced-colors`. |
+| NVDA | Firefox, Brave (Windows) | Not tested yet |
+| Numeric keypad and birthday autofill | Safari (iOS) | Not tested yet |
+| VoiceOver | Safari (iOS) | Not tested yet |
 
 The full specification is in the [design document](https://github.com/caicesardev/teselia/blob/main/design/date.md#5-accessibility-specification).

@@ -1,5 +1,12 @@
 # @teselia/phone
 
+## 1.0.4
+
+### Patch Changes
+
+- 0f72649: Update the country names when `lang` changes on an element that contains `<tes-phone>`, not only on the component itself or on `<html>`.
+- ff13212: Update `libphonenumber-js` to 1.13.19, with its latest phone number metadata, and the Vue version bundled in the CDN build to 3.5.48.
+
 ## 1.0.3
 
 ### Patch Changes
