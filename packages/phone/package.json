@@ -49,17 +49,17 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "libphonenumber-js": "^1.13.14"
+    "libphonenumber-js": "^1.13.19"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@teselia/shared": "workspace:*",
-    "@vitejs/plugin-vue": "^6.0.10",
-    "vite": "^8.3.6",
-    "vue": "^3.5.45",
-    "vue-tsc": "^3.3.14"
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.4"
   },
   "publishConfig": {
     "access": "public"
