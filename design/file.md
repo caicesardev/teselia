@@ -101,7 +101,7 @@ This document records the decisions taken before writing code, the options that 
 ### D8. Dropping
 
 - The whole component is the drop area, so it is easy to hit. The button is always there, and dropping does nothing that the button cannot do.
-- "or drop them here" is only shown when the device has a mouse or a similar pointer. On a phone it would be noise.
+- The dashed border and "or drop them here" are only shown when the device has a mouse or a similar pointer. On a phone they would be noise.
 - While files are over the component, the border changes from dashed to solid and thicker, not only its color, and `:state(dragging)` is set. Dragging text or a link does nothing.
 - When a drop cannot be used at all, nothing is added and a **visible notice** says why, until the next action:
   - Several files without `multiple`: "Only one file can be added". Keeping the first one would be a guess.
@@ -218,6 +218,7 @@ This document records the decisions taken before writing code, the options that 
 - The shared `--tes-*` tokens. No new ones.
 - Parts: `field`, `label`, `area`, `button`, `drop-text`, `hint`, `error`, `notice`, `list`, `file`, `file-name`, `file-size`, `file-error`, `remove`.
 - States: `:state(invalid)`, `:state(empty)`, `:state(dragging)`.
+- The element is as wide as its container, up to `32rem`, so its width does not change when files are added.
 - Long names wrap and are never cut: the end of a name is often what tells two files apart. Names are isolated (`<bdi>`), so an Arabic name does not reorder its own size.
 
 ---

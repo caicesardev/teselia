@@ -5,7 +5,3 @@ export function formatLongDate({ year, month, day }: CalendarDate, locale: strin
     Date.UTC(year, month - 1, day),
   )
 }
-
-export function formatList(items: readonly string[], locale: string): string {
-  return new Intl.ListFormat(locale, { type: 'conjunction' }).format(items)
-}

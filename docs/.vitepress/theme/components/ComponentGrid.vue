@@ -52,6 +52,14 @@ const components = [
     released: true,
     summary: 'Input for a date people already know, such as a date of birth. Three fields in the order of the page language.',
   },
+  {
+    name: 'File',
+    tag: '<tes-file>',
+    link: '/file',
+    status: 'In development',
+    released: false,
+    summary: 'Field to attach files to a form. A translatable button, an optional drop area and a list to remove files one by one.',
+  },
 ]
 </script>
 

@@ -1,4 +1,5 @@
 export { toAsciiDigits } from './ascii-digits'
+export { formatList } from './format-list'
 export { canonicalLocale, resolveLocale } from './locale'
 export { type Announcer, useAnnouncer } from './use-announcer'
 export { useCustomStates } from './use-custom-states'
