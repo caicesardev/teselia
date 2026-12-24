@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Proposed on 2026-12-24 |
+| **Status** | Approved on 2026-12-24 |
 | **Date** | 2026-12-24 |
 | **Target release** | `1.0.0` on 2027-01-27 |
 | **Custom element** | `<tes-file>` |

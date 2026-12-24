@@ -136,7 +136,7 @@ Summary: `<tes-date>`, three text fields (day, month, year) in the shadow DOM, n
 
 Accessible field to attach files to a form. **`design/file.md` is the source of truth.**
 
-Summary: `<tes-file>`, a real button in front of a hidden native file input, an optional drop area and a list with a "Remove" button per file. Choosing again adds instead of replacing. A file with a problem stays in the list with its error and blocks the submission. It does not upload anything. In design, target `1.0.0` on 2027-01-27.
+Summary: `<tes-file>`, a real button in front of a hidden native file input, an optional drop area and a list with a "Remove" button per file. Choosing again adds instead of replacing. A file with a problem stays in the list with its error and blocks the submission. It does not upload anything. In development, target `1.0.0` on 2027-01-27.
 
 **Before any release, run `pnpm pack` in each component** to catch packing errors: the first `pnpm release` for these versions failed because `@teselia/shared` had no `version` for `workspace:*` (#107).
 
