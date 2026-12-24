@@ -7,6 +7,7 @@ const phoneSource = fileURLToPath(new URL('../../packages/phone/src/index.ts', i
 const otpSource = fileURLToPath(new URL('../../packages/otp/src/index.ts', import.meta.url))
 const passwordSource = fileURLToPath(new URL('../../packages/password/src/index.ts', import.meta.url))
 const dateSource = fileURLToPath(new URL('../../packages/date/src/index.ts', import.meta.url))
+const fileSource = fileURLToPath(new URL('../../packages/file/src/index.ts', import.meta.url))
 
 export default defineConfig({
   lang: 'en',
@@ -34,6 +35,7 @@ export default defineConfig({
         '@teselia/otp': otpSource,
         '@teselia/password': passwordSource,
         '@teselia/date': dateSource,
+        '@teselia/file': fileSource,
       },
     },
   },
@@ -44,6 +46,7 @@ export default defineConfig({
       { text: 'OTP', link: '/otp' },
       { text: 'Password', link: '/password' },
       { text: 'Date', link: '/date' },
+      { text: 'File', link: '/file' },
     ],
 
     sidebar: [
@@ -54,6 +57,7 @@ export default defineConfig({
           { text: 'OTP', link: '/otp' },
           { text: 'Password', link: '/password' },
           { text: 'Date', link: '/date' },
+          { text: 'File', link: '/file' },
         ],
       },
     ],
