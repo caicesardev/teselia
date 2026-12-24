@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   type FieldName,
+  fieldNameAsLabel,
   fieldsInLocaleOrder,
   fieldsInOrder,
   isFieldOrder,
-  localizedFieldName,
 } from '../../src/core/date-fields'
 
 const FIELDS: FieldName[] = ['day', 'month', 'year']
@@ -42,7 +42,7 @@ describe('fieldsInOrder and isFieldOrder', () => {
   })
 })
 
-describe('localizedFieldName', () => {
+describe('fieldNameAsLabel', () => {
   it.each([
     ['es', ['Día', 'Mes', 'Año']],
     ['en', ['Day', 'Month', 'Year']],
@@ -50,12 +50,12 @@ describe('localizedFieldName', () => {
     ['ja', ['日', '月', '年']],
     ['tr', ['Gün', 'Ay', 'Yıl']],
   ])('%s', (locale, names) => {
-    expect(FIELDS.map((field) => localizedFieldName(field, locale))).toEqual(names)
+    expect(FIELDS.map((field) => fieldNameAsLabel(field, locale))).toEqual(names)
   })
 
   it('leaves Georgian names as they are, because their capitals are not used in sentences', () => {
     const plainNames = new Intl.DisplayNames('ka', { type: 'dateTimeField' })
 
-    expect(localizedFieldName('day', 'ka')).toBe(plainNames.of('day'))
+    expect(fieldNameAsLabel('day', 'ka')).toBe(plainNames.of('day'))
   })
 })
