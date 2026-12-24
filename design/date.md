@@ -58,7 +58,7 @@ This document records the decisions taken before writing code, the options that 
 ### D3. Order and names of the fields come from the page language
 
 - The order comes from `Intl.DateTimeFormat().formatToParts()`: day, month, year in Spanish; month, day, year in `en`; year, month, day in Japanese, Swedish or Hungarian. The DOM order always matches the visual order.
-- The names come from `Intl.DisplayNames` with `type: 'dateTimeField'` ("Día", "Mes", "Año"), with the first letter in upper case. `text-day`, `text-month` and `text-year` override them.
+- The names come from `Intl.DisplayNames` with `type: 'dateTimeField'` ("Día", "Mes", "Año"), with the first letter in upper case (except in Georgian, whose capitals are not used that way). `text-day`, `text-month` and `text-year` override them.
 - The language is resolved like in phone: the closest `lang`, then the document, then the browser. `use-locale` and `resolveLocale` move to `packages/shared`, since this is their second user.
 - ⚠️ **`lang="en"` means US order.** A British page that says `en` instead of `en-GB` would show the month first. The visible field names keep it understandable, but the page needs a way out: `order="dmy"`, `"mdy"` or `"ymd"`.
 - ⚠️ **The calendar is always Gregorian**, passed explicitly to `Intl`. Otherwise `fa-IR` formats years as 1405 and `th-TH` as 2569, while the value is an ISO date.
@@ -117,7 +117,11 @@ One message at a time, checked in this order:
 
 - `autocomplete="bday"` on the element sets `bday-day`, `bday-month` and `bday-year` on its fields. Without it, the fields get `off`, because an expiry date must not be filled with a birthday.
 - WCAG 1.3.5 (AA) requires the purpose to be exposed when the date is the user's own birthday. The component cannot know that, so the docs say so in the first example.
-- **Unknown: which browsers fill it, and whether they do inside a shadow root.** Password already had to leave the shadow DOM because of Firefox (password D2). The spike in §7.1 answers it before the field is built. The default is shadow DOM, like phone and OTP.
+- **The fields stay in the shadow DOM**, like phone and OTP. The spike (#157) tested Chromium and Firefox on Windows:
+  - Neither stores a birthday. They remember the day, the month and the year as separate form history entries, so page fields would not get the whole date filled either.
+  - Firefox does not remember what is typed inside a shadow root. That is the only loss found, and it is small next to losing style isolation.
+- With `bday`, the inner fields are also named `bday-day`, `bday-month` and `bday-year`. Form history goes by name, so Firefox then suggests inside the component what was typed in other forms. These names are never submitted.
+- Not verified: Safari on iOS, which could fill the birthday from the contact card. If manual testing (#170) finds that it fills page fields but not `<tes-date>`, this decision is reviewed.
 
 ### D10. Shared code
 
@@ -229,7 +233,7 @@ Three native text fields. `Tab` and `Shift+Tab` move between them, `Enter` submi
 ### Definition of done for `1.0.0`
 
 - [ ] Everything in §3 "In" is implemented.
-- [ ] The autofill spike is done and D9 is final.
+- [x] The autofill spike is done and D9 is decided.
 - [ ] Phone and OTP still pass all their tests after the shared code extraction.
 - [ ] Unit tests cover leap years, days per month, limits, paste formats, orders and digit normalization.
 - [ ] Browser tests cover typing, paste, focus, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
@@ -254,6 +258,6 @@ Three native text fields. `Tab` and `Shift+Tab` move between them, `Enter` submi
 
 ## 7. Open questions
 
-1. **Does any browser fill `bday-*`, and does it work inside a shadow root?** Test page with a light DOM control, a plain shadow root and `<tes-date>`. If nothing fills the control either, the tokens stay (WCAG 1.3.5 asks for them) and shadow DOM is safe.
+1. **Does Safari on iOS fill the birthday from the contact card, and does it work inside a shadow root?** Chromium and Firefox are answered in D9.
 2. **Does NVDA read the description of a group?** See §5.3.
 3. **Arabic field names.** `Intl` returns them with mixed articles ("يوم", "الشهر", "السنة"). A native speaker should confirm they read well as labels; `text-*` overrides them meanwhile.

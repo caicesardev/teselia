@@ -3,7 +3,7 @@ import { page } from 'vitest/browser'
 import { TesDateElement, define } from '../../src/index'
 import { expectNoAxeViolations, fieldsOf, renderDate } from '../support/date'
 
-const autofillTokens = (el: TesDateElement) => fieldsOf(el).map((field) => field.getAttribute('autocomplete'))
+const attributeOfFields = (el: TesDateElement, name: string) => fieldsOf(el).map((field) => field.getAttribute(name))
 
 afterEach(() => {
   document.body.innerHTML = ''
@@ -55,7 +55,17 @@ describe('<tes-date> accessibility', () => {
 
 describe('<tes-date> autofill', () => {
   it('asks for the parts of a birthday only when told that it is one', async () => {
-    expect(autofillTokens(await renderDate('autocomplete="bday"'))).toEqual(['bday-day', 'bday-month', 'bday-year'])
-    expect(autofillTokens(await renderDate())).toEqual(['off', 'off', 'off'])
+    const birthday = await renderDate('order="dmy" autocomplete="bday"')
+    const otherDate = await renderDate()
+
+    expect(attributeOfFields(birthday, 'autocomplete')).toEqual(['bday-day', 'bday-month', 'bday-year'])
+    expect(attributeOfFields(otherDate, 'autocomplete')).toEqual(['off', 'off', 'off'])
+  })
+
+  it('names the parts of a birthday, so browsers suggest what was typed in other forms', async () => {
+    const birthday = await renderDate('order="dmy" autocomplete="bday" name="birth"', 'form')
+
+    expect(attributeOfFields(birthday, 'name')).toEqual(['bday-day', 'bday-month', 'bday-year'])
+    expect([...new FormData(birthday.form as HTMLFormElement).keys()]).not.toContain('bday-day')
   })
 })
