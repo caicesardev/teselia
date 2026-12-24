@@ -1,0 +1,20 @@
+{
+  "name": "@teselia/typecheck",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Type checks and declarations with TypeScript 7.1, Vue files included.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tes-tsc": "./bin/tes-tsc.mjs"
+  },
+  "scripts": {
+    "typecheck": "node src/check-mapper.mjs"
+  },
+  "dependencies": {
+    "@vue/content-mapper": "4.0.0-alpha.15",
+    "typescript": "7.1.2",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48"
+  }
+}
