@@ -4,7 +4,7 @@
 | --- | --- |
 | **Status** | Approved on 2026-12-24 |
 | **Date** | 2026-12-24 |
-| **Target release** | `1.0.0` on 2027-01-20 |
+| **Target release** | `1.0.0` on 2027-01-20. **Released on 2026-12-24.** |
 | **Custom element** | `<tes-date>` |
 
 An accessible input for a date people already know or can read from a document: a date of birth, the expiry date of an ID card, the date of an invoice. It is a group of three short text fields (day, month and year) that submits one ISO date to any native `<form>`.
@@ -235,14 +235,14 @@ Three native text fields. `Tab` and `Shift+Tab` move between them, `Enter` submi
 
 - [x] Everything in §3 "In" is implemented.
 - [x] The autofill spike is done and D9 is decided.
-- [ ] Phone and OTP still pass all their tests after the shared code extraction.
+- [x] Phone and OTP still pass all their tests after the shared code extraction.
 - [x] Unit tests cover leap years, days per month, limits, paste formats, orders and digit normalization.
 - [x] Browser tests cover typing, paste, focus, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
 - [x] axe reports zero violations in every rendered state.
-- [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page.
+- [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page. Released before finishing it, by decision of the maintainer: NVDA, high contrast in Edge and Safari on iOS are open in #170.
 - [x] Bundle size measured and published in the README and docs.
-- [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
-- [ ] `@teselia/date@1.0.0` published to npm (only after explicit approval).
+- [x] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
+- [x] `@teselia/date@1.0.0` published to npm on 2026-12-24, after explicit approval (#171).
 
 ### Order of work
 
