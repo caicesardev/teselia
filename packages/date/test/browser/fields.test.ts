@@ -48,6 +48,17 @@ describe('<tes-date> order and names', () => {
     expect(fieldsOf(el).map((field) => field.value)).toEqual(['', '', '25'])
   })
 
+  it('follows changes of the language of an element that contains it', async () => {
+    const el = await renderDate('')
+    const container = el.parentElement as HTMLElement
+
+    container.lang = 'es'
+    await expect.poll(() => labels(el)).toEqual(['Día', 'Mes', 'Año'])
+
+    container.lang = 'en-US'
+    await expect.poll(() => labels(el)).toEqual(['Month', 'Day', 'Year'])
+  })
+
   it('lets order, text-day, text-month and text-year override the language', async () => {
     const el = await renderDate('lang="en" order="dmy" text-day="DD" text-month="MM" text-year="YYYY"')
 

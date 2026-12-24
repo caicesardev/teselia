@@ -176,6 +176,31 @@ describe('country combobox: language changes after mounting', () => {
 
     await expect.poll(() => combobox(el).value).toBe('Allemagne +49')
   })
+
+  it('follows a lang change on an element that contains it', async () => {
+    const el = await renderPhone('default-country="DE"')
+    const container = el.parentElement as HTMLElement
+
+    container.setAttribute('lang', 'fr')
+    await expect.poll(() => combobox(el).value).toBe('Allemagne +49')
+
+    container.setAttribute('lang', 'es')
+    await expect.poll(() => combobox(el).value).toBe('Alemania +49')
+  })
+
+  it('follows a lang change around it inside another shadow root', async () => {
+    const outerHost = document.createElement('div')
+    const outerRoot = outerHost.attachShadow({ mode: 'open' })
+    outerRoot.innerHTML = '<div lang="en"><tes-phone label="Phone number" default-country="DE"></tes-phone></div>'
+    document.body.append(outerHost)
+    const container = outerRoot.firstElementChild as HTMLElement
+    const el = container.querySelector('tes-phone') as TesPhoneElement
+    await expect.poll(() => combobox(el)?.value).toBe('Germany +49')
+
+    container.setAttribute('lang', 'fr')
+
+    await expect.poll(() => combobox(el).value).toBe('Allemagne +49')
+  })
 })
 
 describe('country combobox: narrow layouts', () => {
