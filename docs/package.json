@@ -13,6 +13,7 @@
     "vue": "^3.5.48"
   },
   "dependencies": {
+    "@teselia/date": "workspace:^",
     "@teselia/otp": "workspace:^",
     "@teselia/password": "workspace:^",
     "@teselia/phone": "workspace:^"

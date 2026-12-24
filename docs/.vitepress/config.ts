@@ -6,6 +6,7 @@ const isTeseliaElement = (tag: string): boolean => tag.startsWith('tes-')
 const phoneSource = fileURLToPath(new URL('../../packages/phone/src/index.ts', import.meta.url))
 const otpSource = fileURLToPath(new URL('../../packages/otp/src/index.ts', import.meta.url))
 const passwordSource = fileURLToPath(new URL('../../packages/password/src/index.ts', import.meta.url))
+const dateSource = fileURLToPath(new URL('../../packages/date/src/index.ts', import.meta.url))
 
 export default defineConfig({
   lang: 'en',
@@ -28,7 +29,12 @@ export default defineConfig({
       postcss: { plugins: [postcssIsolateStyles({ includeFiles: [/vp-doc\.css/] })] },
     },
     resolve: {
-      alias: { '@teselia/phone': phoneSource, '@teselia/otp': otpSource, '@teselia/password': passwordSource },
+      alias: {
+        '@teselia/phone': phoneSource,
+        '@teselia/otp': otpSource,
+        '@teselia/password': passwordSource,
+        '@teselia/date': dateSource,
+      },
     },
   },
 
@@ -37,6 +43,7 @@ export default defineConfig({
       { text: 'Phone', link: '/phone' },
       { text: 'OTP', link: '/otp' },
       { text: 'Password', link: '/password' },
+      { text: 'Date', link: '/date' },
     ],
 
     sidebar: [
@@ -46,6 +53,7 @@ export default defineConfig({
           { text: 'Phone', link: '/phone' },
           { text: 'OTP', link: '/otp' },
           { text: 'Password', link: '/password' },
+          { text: 'Date', link: '/date' },
         ],
       },
     ],

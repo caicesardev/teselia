@@ -1,0 +1,65 @@
+{
+  "name": "@teselia/date",
+  "version": "0.0.0",
+  "description": "Accessible input for a date people already know, such as a date of birth, shipped as a framework-agnostic Web Component. Three labelled fields in the order of the page language, no calendar. WCAG 2.2 AA by default.",
+  "keywords": [
+    "date",
+    "date-input",
+    "date-of-birth",
+    "birthday",
+    "form",
+    "web-component",
+    "custom-element",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "vue"
+  ],
+  "license": "MIT",
+  "author": "caicesardev",
+  "homepage": "https://teselia.caicesardev.com/date",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caicesardev/teselia.git",
+    "directory": "packages/date"
+  },
+  "bugs": {
+    "url": "https://github.com/caicesardev/teselia/issues"
+  },
+  "type": "module",
+  "sideEffects": true,
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "types": "./dist/index.d.ts",
+  "module": "./dist/tes-date.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/tes-date.js"
+    },
+    "./iife": "./dist/tes-date.iife.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/tes-date.iife.js",
+  "jsdelivr": "./dist/tes-date.iife.js",
+  "scripts": {
+    "build": "vite build && vite build --mode iife && tes-tsc tsconfig.build.json && node ../../scripts/check-public-types.mjs && node ../../scripts/check-built-css.mjs",
+    "typecheck": "tes-tsc"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@teselia/shared": "workspace:*",
+    "@teselia/typecheck": "workspace:*",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
