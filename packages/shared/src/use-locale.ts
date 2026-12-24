@@ -1,5 +1,5 @@
 import { type ComputedRef, computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { resolveLocale } from '../core/locale'
+import { resolveLocale } from './locale'
 
 export function useLocale(host: HTMLElement): ComputedRef<string> {
   const langChanges = ref(0)

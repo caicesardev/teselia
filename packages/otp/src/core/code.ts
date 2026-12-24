@@ -1,3 +1,5 @@
+import { toAsciiDigits } from '@teselia/shared'
+
 export type CodeType = 'numeric' | 'alphanumeric'
 
 export interface CodeOptions {
@@ -16,8 +18,6 @@ export const MAX_LENGTH = 12
 
 const ALLOWED = { numeric: /^[0-9]$/, alphanumeric: /^[A-Z0-9]$/ } satisfies Record<CodeType, RegExp>
 const SEPARATOR = /[\s.-]/
-const ARABIC_INDIC_ZERO = 0x0660
-const EXTENDED_ARABIC_INDIC_ZERO = 0x06f0
 
 export function resolveLength(value: unknown): number {
   const length = Number(value)
@@ -47,12 +47,4 @@ export function normalizeCode(raw: string, options: CodeOptions): NormalizedCode
   }
 
   return { value: value.slice(0, options.length), rejectedCharacters }
-}
-
-function toAsciiDigits(text: string): string {
-  return text.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) => {
-    const codePoint = digit.codePointAt(0) as number
-    const zero = codePoint >= EXTENDED_ARABIC_INDIC_ZERO ? EXTENDED_ARABIC_INDIC_ZERO : ARABIC_INDIC_ZERO
-    return String(codePoint - zero)
-  })
 }
