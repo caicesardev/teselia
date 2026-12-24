@@ -296,4 +296,4 @@ This document records the decisions taken before writing code, the options that 
 
 1. **Does Safari on iOS give a type to a HEIC photo, or convert it to JPEG?** D6 accepts it either way, but the docs should say what the server receives.
 2. **Do Firefox and Safari also open a file dropped outside in a new tab?** Only Chromium is checked (D8). If one of them replaces the page, the docs get a snippet to prevent it.
-3. **Folders in Firefox and WebKit.** Automated tests can only drop a real folder in Chromium, so the other two depend on manual testing.
+3. **Folders in Safari.** Automated tests can only drop a real folder in Chromium. ✅ Checked by hand from the file explorer in Brave, Firefox and Edge. Safari on macOS is not checked.
