@@ -75,9 +75,12 @@ describe('forced colors (Windows High Contrast)', () => {
     if (!matchMedia('(forced-colors: active)').matches) context.skip()
 
     const el = await renderFile()
+    const previousField = document.createElement('input')
+    el.before(previousField)
+    previousField.focus()
     await userEvent.tab()
 
-    expect(el.shadowRoot?.activeElement).toBe(chooseButton(el))
+    await expect.poll(() => el.shadowRoot?.activeElement).toBe(chooseButton(el))
     const { outlineStyle, outlineWidth, outlineColor, backgroundColor } = getComputedStyle(chooseButton(el))
     expect([outlineStyle, outlineWidth]).toEqual(['solid', '2px'])
     expect(outlineColor).not.toBe(backgroundColor)
