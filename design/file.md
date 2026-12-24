@@ -4,7 +4,7 @@
 | --- | --- |
 | **Status** | Approved on 2026-12-24 |
 | **Date** | 2026-12-24 |
-| **Target release** | `1.0.0` on 2027-01-27 |
+| **Target release** | `1.0.0` on 2027-01-27. **Released on 2026-12-25.** |
 | **Custom element** | `<tes-file>` |
 
 An accessible field to attach files to a form: a CV, photos of a damaged parcel, the scan of an ID card. It has a button that opens the file picker of the system, an area to drop files on, and the list of the chosen files, each with its own button to remove it. The files are submitted with any native `<form>`.
@@ -270,14 +270,14 @@ This document records the decisions taken before writing code, the options that 
 
 ### Definition of done for `1.0.0`
 
-- [ ] Everything in §3 "In" is implemented.
-- [ ] Unit tests cover `accept` with empty types, size rounding, duplicates and limits.
-- [ ] Browser tests cover choosing, dropping, removing with focus, errors, notices, events, form lifecycle and theming in Chromium, Firefox and WebKit.
-- [ ] axe reports zero violations in every rendered state.
-- [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page.
-- [ ] Bundle size measured and published in the README and docs.
-- [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
-- [ ] `@teselia/file@1.0.0` published to npm (only after explicit approval).
+- [x] Everything in §3 "In" is implemented.
+- [x] Unit tests cover `accept` with empty types, size rounding, duplicates and limits.
+- [x] Browser tests cover choosing, dropping, removing with focus, errors, notices, events, form lifecycle and theming in Chromium, Firefox and WebKit.
+- [x] axe reports zero violations in every rendered state.
+- [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page. Released before finishing it, by decision of the maintainer: NVDA, high contrast in Edge and Safari on iOS are open in #195.
+- [x] Bundle size measured and published in the README and docs.
+- [x] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
+- [x] `@teselia/file@1.0.0` published to npm on 2026-12-25, after explicit approval (#196).
 
 ### Order of work
 
