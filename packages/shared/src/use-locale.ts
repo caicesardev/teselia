@@ -6,8 +6,8 @@ export function useLocale(host: HTMLElement): ComputedRef<string> {
   const langObserver = new MutationObserver(() => langChanges.value++)
 
   onMounted(() => {
-    for (const target of [host, document.documentElement]) {
-      langObserver.observe(target, { attributes: true, attributeFilter: ['lang'] })
+    for (const root of [host.getRootNode(), document]) {
+      langObserver.observe(root, { subtree: true, attributes: true, attributeFilter: ['lang'] })
     }
   })
   onBeforeUnmount(() => langObserver.disconnect())
