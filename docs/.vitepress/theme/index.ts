@@ -1,6 +1,7 @@
 import '@teselia/amount'
 import '@teselia/date'
 import '@teselia/file'
+import '@teselia/multiselect'
 import '@teselia/otp'
 import '@teselia/password'
 import '@teselia/phone'
@@ -11,6 +12,7 @@ import AmountDemo from './components/AmountDemo.vue'
 import ComponentGrid from './components/ComponentGrid.vue'
 import DateDemo from './components/DateDemo.vue'
 import FileDemo from './components/FileDemo.vue'
+import MultiselectDemo from './components/MultiselectDemo.vue'
 import OtpDemo from './components/OtpDemo.vue'
 import PasswordDemo from './components/PasswordDemo.vue'
 import PhoneDemo from './components/PhoneDemo.vue'
@@ -25,6 +27,7 @@ export default {
     app.component('ComponentGrid', ComponentGrid)
     app.component('DateDemo', DateDemo)
     app.component('FileDemo', FileDemo)
+    app.component('MultiselectDemo', MultiselectDemo)
     app.component('OtpDemo', OtpDemo)
     app.component('PasswordDemo', PasswordDemo)
     app.component('PhoneDemo', PhoneDemo)
