@@ -13,6 +13,7 @@
       "default": "./src/index.ts"
     },
     "./base.css": "./src/base.css",
+    "./combobox.css": "./src/combobox.css",
     "./test": "./test/index.ts",
     "./test/commands": "./test/commands.ts"
   },

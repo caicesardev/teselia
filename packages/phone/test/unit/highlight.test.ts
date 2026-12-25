@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { nextHighlight } from '../../src/core/highlight'
+import { nextHighlight } from '@teselia/shared'
 
 const items = ['a', 'b', 'c']
 
