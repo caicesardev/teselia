@@ -153,7 +153,7 @@ This is the second component that needs them, so these move from select to `pack
 - Reading and watching the `<option>` elements.
 - The search over groups, names and keywords, and finding an option by its full name.
 
-**They move first, in their own pull request, with the tests of select unchanged.** `useCombobox` gets what D6 needs: staying open after choosing, with phone and select behaving as today. The rules for choosing and leaving stay in each component.
+**They move first, in their own pull request, with the tests of select unchanged.** `useCombobox` did not have to change: each component already decides what happens after choosing. The rules for choosing and leaving stay in each component.
 
 The list of file is not shared: its rows have sizes and errors of their own, and the only common part is where the focus goes after removing.
 
@@ -280,14 +280,14 @@ As in the last components, it does not block the release: what is not finished i
 
 ### Definition of done for `1.0.0`
 
-- [ ] Everything in §3 "In" is implemented.
-- [ ] The shared code is used by select, with its tests unchanged.
-- [ ] Unit tests cover the value and every rule of D5 and D8.
-- [ ] Browser tests cover choosing several with keyboard and pointer, removing and focus, options that arrive late, change or disappear, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
-- [ ] A test checks that neither the field nor its open list move when an option is chosen (D4, D6).
-- [ ] axe reports zero violations in every rendered state.
-- [ ] The manual testing matrix (§5.4) is on the docs page, with its results or as in progress.
-- [ ] Bundle size measured and published in the README and docs.
+- [x] Everything in §3 "In" is implemented.
+- [x] The shared code is used by select, with its tests unchanged.
+- [x] Unit tests cover the value and every rule of D5 and D8.
+- [x] Browser tests cover choosing several with keyboard and pointer, removing and focus, options that arrive late, change or disappear, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
+- [x] A test checks that neither the field nor its open list move when an option is chosen (D4, D6).
+- [x] axe reports zero violations in every rendered state.
+- [x] The manual testing matrix (§5.4) is on the docs page, with its results or as in progress.
+- [x] Bundle size measured and published in the README and docs.
 - [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page and in a clean `nodenext` project.
 - [ ] `@teselia/multiselect@1.0.0` published to npm (only after explicit approval).
 

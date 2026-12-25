@@ -76,6 +76,14 @@ const components = [
     released: true,
     summary: 'Select with search for long lists. Finds an option by any part of its name, and never submits another one in silence.',
   },
+  {
+    name: 'Multiselect',
+    tag: '<tes-multiselect>',
+    link: '/multiselect',
+    status: 'Coming Mar 24',
+    released: false,
+    summary: 'Choose several options from a long list. Searching only adds, and each chosen option has its own button to remove it.',
+  },
 ]
 </script>
 

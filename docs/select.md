@@ -20,7 +20,7 @@ Things to try:
 
 Use `<tes-select>` when there are more than about 15 options, or when people know the name of what they want.
 
-With fewer options, use a native `<select>` or radio buttons: everybody knows them, and phones show their own picker. To choose several options, use checkboxes.
+With fewer options, use a native `<select>` or radio buttons: everybody knows them, and phones show their own picker. To choose several options, use checkboxes, or [Multiselect](./multiselect) for long lists.
 
 ## Installation
 

@@ -16,6 +16,7 @@
     "@teselia/amount": "workspace:^",
     "@teselia/date": "workspace:^",
     "@teselia/file": "workspace:^",
+    "@teselia/multiselect": "workspace:^",
     "@teselia/otp": "workspace:^",
     "@teselia/password": "workspace:^",
     "@teselia/phone": "workspace:^",
