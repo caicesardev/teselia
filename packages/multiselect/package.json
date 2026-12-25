@@ -1,6 +1,6 @@
 {
   "name": "@teselia/multiselect",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Accessible select with search to choose several options from a long list, shipped as a framework-agnostic Web Component. Takes native <option> elements, shows the chosen ones as buttons that remove them and submits all their values. WCAG 2.2 AA by default.",
   "keywords": [
     "multiselect",

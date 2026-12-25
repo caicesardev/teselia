@@ -51,7 +51,7 @@ Attributes, events, styling, translations, and examples for Vue, React, PHP and 
 
 | Build | gzip |
 | --- | --- |
-| npm (ESM), in an app that already has Vue | 10.1 KB |
+| npm (ESM), in an app that already has Vue | 10 KB |
 | CDN (IIFE), everything including Vue | 34 KB |
 
 No dependencies besides Vue.

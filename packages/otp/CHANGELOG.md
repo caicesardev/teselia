@@ -1,5 +1,11 @@
 # @teselia/otp
 
+## 1.0.5
+
+### Patch Changes
+
+- ddb2950: `length="4"` in a Vue template no longer warns in development that the length is wrong. It already worked.
+
 ## 1.0.4
 
 ### Patch Changes

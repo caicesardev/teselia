@@ -1,5 +1,11 @@
 # @teselia/amount
 
+## 1.0.1
+
+### Patch Changes
+
+- ddb2950: `decimals="0"` works in Vue templates. Vue gives it to the element as a text, and it was ignored.
+
 ## 1.0.0
 
 ### Major Changes
