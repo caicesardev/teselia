@@ -1,6 +1,6 @@
 {
   "name": "@teselia/select",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Accessible select with search, shipped as a framework-agnostic Web Component. Finds an option by any part of its name, takes native <option> elements and submits the value of the chosen one. WCAG 2.2 AA by default.",
   "keywords": [
     "select",

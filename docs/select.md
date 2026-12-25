@@ -2,10 +2,6 @@
 
 Accessible select with search, for lists that are too long to scroll: countries, provinces, universities or clients. People find an option by typing any part of its name, and the form submits its value, like a native `<select>`.
 
-::: warning In development
-`@teselia/select` is not published yet. Version `1.0.0` is planned for **March 3, 2027**, and the installation steps below will work from then on. The demo is the current build.
-:::
-
 Design decisions and the full accessibility specification are in the [design document](https://github.com/caicesardev/teselia/blob/main/design/select.md).
 
 ## Demo

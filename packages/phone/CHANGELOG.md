@@ -1,5 +1,11 @@
 # @teselia/phone
 
+## 1.0.6
+
+### Patch Changes
+
+- 22a4128: The search of countries also finds letters such as `ø`, `ł` or `æ` when they are typed without their accent: `ostrig` finds `Østrig` in Danish.
+
 ## 1.0.5
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@teselia/phone",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Accessible international phone input with country calling code, shipped as a framework-agnostic Web Component. WCAG 2.2 AA by default.",
   "keywords": [
     "phone",

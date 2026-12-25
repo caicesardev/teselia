@@ -301,7 +301,7 @@ As in the last three components, it does not block the release: what is not fini
 - [x] axe reports zero violations in every rendered state.
 - [x] The manual testing matrix (§5.4) is on the docs page, with its results or as in progress.
 - [x] Bundle size measured and published in the README and docs.
-- [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page and in a clean `nodenext` project.
+- [x] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page and in a clean `nodenext` project.
 - [ ] `@teselia/select@1.0.0` published to npm (only after explicit approval).
 
 ### Order of work
