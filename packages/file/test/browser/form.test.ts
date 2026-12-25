@@ -210,6 +210,18 @@ describe('validation', () => {
     expect(el.validity.tooLong).toBe(true)
   })
 
+  it('accepts the limits as texts, like Vue templates give them', async () => {
+    const el = await renderFile('multiple')
+    Object.assign(el, { maxFiles: '1' })
+    chooseFiles(el, cv, photo)
+    await expect.poll(() => errorText(el)).toBe('Choose no more than 1 files')
+
+    const other = await renderFile()
+    Object.assign(other, { maxSize: '1' })
+    chooseFiles(other, cv)
+    expect(other.checkValidity()).toBe(false)
+  })
+
   it('follows changes of the rules', async () => {
     const el = await renderFile()
     chooseFiles(el, photo)

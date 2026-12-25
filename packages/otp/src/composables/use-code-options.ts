@@ -1,5 +1,5 @@
 import { type ComputedRef, computed, watch, watchEffect } from 'vue'
-import { type CodeOptions, isValidLength, normalizeCode, resolveCodeOptions } from '../core/code'
+import { type CodeOptions, normalizeCode, resolveCodeOptions } from '../core/code'
 import type { TesOtpState } from '../element'
 import type { ResolvedTesOtpProps } from '../props'
 
@@ -8,7 +8,7 @@ export function useCodeOptions(props: ResolvedTesOtpProps, state: TesOtpState): 
 
   if (import.meta.env.DEV) {
     watchEffect(() => {
-      if (props.length !== undefined && !isValidLength(props.length)) {
+      if (props.length !== undefined && Number(props.length) !== options.value.length) {
         console.warn(`[tes-otp] \`length\` must be an integer from 1 to 12. Using ${options.value.length}.`)
       }
       if (props.type !== undefined && props.type !== options.value.type) {
