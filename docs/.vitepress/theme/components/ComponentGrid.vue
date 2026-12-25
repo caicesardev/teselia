@@ -64,8 +64,8 @@ const components = [
     name: 'Amount',
     tag: '<tes-amount>',
     link: '/amount',
-    status: 'In development',
-    released: false,
+    status: 'v1.0',
+    released: true,
     summary: 'Input for an amount of money. Reads it the way people write it, and never guesses when it is ambiguous.',
   },
 ]

@@ -2,10 +2,6 @@
 
 Accessible input for an amount of money in one known currency, such as a rent, an invoice or a donation. People write the amount the way they are used to, and the form always submits the same plain value, such as `1234.50`.
 
-::: warning In development
-`@teselia/amount` is not published yet. Version `1.0.0` is planned for **February 10, 2027**, and the installation steps below will work from then on. The demo is the current build.
-:::
-
 Design decisions and the full accessibility specification are in the [design document](https://github.com/caicesardev/teselia/blob/main/design/amount.md).
 
 ## Demo
