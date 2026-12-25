@@ -72,8 +72,8 @@ const components = [
     name: 'Select',
     tag: '<tes-select>',
     link: '/select',
-    status: 'In development',
-    released: false,
+    status: 'v1.0',
+    released: true,
     summary: 'Select with search for long lists. Finds an option by any part of its name, and never submits another one in silence.',
   },
 ]
