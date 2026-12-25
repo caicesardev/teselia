@@ -1,5 +1,11 @@
 # @teselia/phone
 
+## 1.0.5
+
+### Patch Changes
+
+- 46a8fef: Fix the types in TypeScript projects that use `moduleResolution: nodenext` or `node16`, where the element was typed as `any`.
+
 ## 1.0.4
 
 ### Patch Changes

@@ -265,7 +265,7 @@ A native text field. `Enter` submits the form, and everything else is the platfo
 - [x] axe reports zero violations in every rendered state.
 - [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page. It does not block the release: what is not finished is marked as in progress.
 - [x] Bundle size measured and published in the README and docs.
-- [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
+- [x] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
 - [ ] `@teselia/amount@1.0.0` published to npm (only after explicit approval).
 
 ### Order of work
