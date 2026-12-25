@@ -4,7 +4,7 @@
 | --- | --- |
 | **Status** | Approved on 2026-12-25 |
 | **Date** | 2026-12-25 |
-| **Target release** | `1.0.0` on 2027-02-10 |
+| **Target release** | `1.0.0` on 2027-02-10. **Released on 2026-12-25.** |
 | **Custom element** | `<tes-amount>` |
 
 An accessible input for an amount of money in one known currency: a rent, an invoice, a donation, a bid. It is one text field with the currency next to it. People type the amount the way they are used to, and the form always submits the same plain format, such as `1234.50`.
@@ -266,7 +266,7 @@ A native text field. `Enter` submits the form, and everything else is the platfo
 - [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page. It does not block the release: what is not finished is marked as in progress.
 - [x] Bundle size measured and published in the README and docs.
 - [x] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
-- [ ] `@teselia/amount@1.0.0` published to npm (only after explicit approval).
+- [x] `@teselia/amount@1.0.0` published to npm on 2026-12-25, after explicit approval (#217).
 
 ### Order of work
 
