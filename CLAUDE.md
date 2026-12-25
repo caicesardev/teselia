@@ -79,7 +79,7 @@ teselia/
     ├── password/           # @teselia/password (published, light DOM: see design/password.md D2)
     ├── date/               # @teselia/date (published)
     ├── file/               # @teselia/file (published)
-    ├── amount/             # @teselia/amount (in development)
+    ├── amount/             # @teselia/amount (published)
     ├── shared/             # @teselia/shared (private, bundled into each component)
     └── typecheck/          # @teselia/typecheck (private, TypeScript 7.1 and `tes-tsc`)
 ```
@@ -144,7 +144,7 @@ Summary: `<tes-file>`, a real button in front of a hidden native file input, an 
 
 Accessible input for an amount of money. **`design/amount.md` is the source of truth.**
 
-Summary: `<tes-amount>`, one text field with the currency next to it, in the shadow DOM. It reads the whole text (points and commas in any country's style), never filters characters and never guesses an ambiguous amount. The amount is formatted on leaving the field, and the first edit removes the thousands separators. The value is a string such as `1234.50`. The decimals of each currency come from its own ISO 4217 list, because browsers disagree. In development, target `1.0.0` on 2027-02-10.
+Summary: `<tes-amount>`, one text field with the currency next to it, in the shadow DOM. It reads the whole text (points and commas in any country's style), never filters characters and never guesses an ambiguous amount. The amount is formatted on leaving the field, and the first edit removes the thousands separators. The value is a string such as `1234.50`. The decimals of each currency come from its own ISO 4217 list, because browsers disagree. **Released `1.0.0` on 2026-12-25**, ahead of the 2027-02-10 target, together with `@teselia/phone` `1.0.5`, `@teselia/otp` `1.0.4`, `@teselia/password` `1.0.3`, `@teselia/date` `1.0.1` and `@teselia/file` `1.0.1`. Manual testing with NVDA, high contrast in Edge and Safari on iOS is in progress (#216), and VoiceOver is still pending (#27).
 
 **Before any release, run `pnpm pack` in each component** to catch packing errors: the first `pnpm release` for these versions failed because `@teselia/shared` had no `version` for `workspace:*` (#107).
 
@@ -157,7 +157,7 @@ Summary: `<tes-amount>`, one text field with the currency next to it, in the sha
 - Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`...).
 - Code style: self-documenting code with minimal or no comments. Prefer clear names and small functions; comment only a non-obvious *why* that code cannot express.
 - `main` is protected: every change lands through a pull request (squash merge only), and the `Verify` CI check (typecheck, builds, tests in Chromium/Firefox/WebKit) must pass with the branch up to date.
-- Roadmaps: phone #31 / `v1.0.0`, otp #84 / `otp v1.0.0` and password #126 / `password v1.0.0`, all done; date #172 / `date v1.0.0`, released, with only the manual testing left (#170); file #197 / `file v1.0.0`, released, with only the manual testing left (#195); amount #218 / `amount v1.0.0`, in progress. Pick the next open issue from the current roadmap, in order; when there is none, ask what comes next.
+- Roadmaps: phone #31 / `v1.0.0`, otp #84 / `otp v1.0.0` and password #126 / `password v1.0.0`, all done; date #172 / `date v1.0.0`, released, with only the manual testing left (#170); file #197 / `file v1.0.0`, released, with only the manual testing left (#195); amount #218 / `amount v1.0.0`, released, with only the manual testing left (#216). Pick the next open issue from the current roadmap, in order; when there is none, ask what comes next.
 - Branching: trunk-based. `main` is the only long-lived branch and is always releasable. Work happens in short-lived branches named after the change (`feat/phone-combobox`, `chore/monorepo-scaffold`), merged into `main` through a pull request with squash merge. No `dev` branch.
 - **Two TypeScript versions, on purpose.** `packages/typecheck` holds TypeScript 7.1 and Vue's `@vue/content-mapper` (an alpha, pinned exactly) and offers `tes-tsc [tsconfig]`, which checks types and emits the declarations, `.vue` files included. Everything else stays on `~6.0`: `@vue/compiler-sfc` reads imported prop types through the JavaScript API that TypeScript 7 no longer has, so the builds fail with it.
   - Every package that uses Vue lists `typescript: ~6.0.3` itself. Without it, pnpm gives Vue the 7.1 copy and the build breaks.
