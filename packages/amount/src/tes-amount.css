@@ -1,0 +1,122 @@
+:host {
+  inline-size: 14rem;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--_space) / 2);
+}
+
+.label {
+  font-weight: 500;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--_text);
+  font-size: max(1em, 16px);
+}
+
+.control:focus-within {
+  outline: 2px solid var(--_focus);
+  outline-offset: 2px;
+}
+
+.control.invalid {
+  border-color: var(--_error);
+  box-shadow: inset 0 0 0 1px var(--_error);
+}
+
+.control.disabled {
+  background: color-mix(in srgb, var(--_muted) 12%, var(--_bg));
+  color: var(--_muted);
+  cursor: not-allowed;
+}
+
+.currency {
+  flex: none;
+  color: var(--_muted);
+  white-space: nowrap;
+  cursor: text;
+}
+
+.disabled .currency {
+  cursor: not-allowed;
+}
+
+.currency.before {
+  padding-inline-start: calc(var(--_space) * 1.5);
+}
+
+.currency.after {
+  order: 1;
+  padding-inline-end: calc(var(--_space) * 1.5);
+}
+
+input {
+  box-sizing: border-box;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: calc(var(--_control-height) - 2px);
+  margin: 0;
+  padding: 0 calc(var(--_space) * 1.5);
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: inherit;
+}
+
+.control:dir(rtl) input {
+  text-align: right;
+}
+
+.currency.before ~ input {
+  padding-inline-start: var(--_space);
+}
+
+.currency.after ~ input {
+  padding-inline-end: var(--_space);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.875em;
+}
+
+.hint {
+  color: var(--_muted);
+}
+
+.error {
+  color: var(--_error);
+  font-weight: 500;
+}
+
+.error:empty {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .control.invalid {
+    border-width: 3px;
+  }
+
+  .control.disabled,
+  .disabled .currency,
+  input:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

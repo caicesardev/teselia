@@ -1,0 +1,66 @@
+{
+  "name": "@teselia/amount",
+  "version": "0.0.0",
+  "description": "Accessible input for an amount of money, shipped as a framework-agnostic Web Component. Reads amounts the way people write them, formats them in the page language and submits a plain value. WCAG 2.2 AA by default.",
+  "keywords": [
+    "amount",
+    "currency",
+    "currency-input",
+    "money",
+    "price",
+    "form",
+    "web-component",
+    "custom-element",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "vue"
+  ],
+  "license": "MIT",
+  "author": "caicesardev",
+  "homepage": "https://teselia.caicesardev.com/amount",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caicesardev/teselia.git",
+    "directory": "packages/amount"
+  },
+  "bugs": {
+    "url": "https://github.com/caicesardev/teselia/issues"
+  },
+  "type": "module",
+  "sideEffects": true,
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "types": "./dist/index.d.ts",
+  "module": "./dist/tes-amount.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/tes-amount.js"
+    },
+    "./iife": "./dist/tes-amount.iife.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/tes-amount.iife.js",
+  "jsdelivr": "./dist/tes-amount.iife.js",
+  "scripts": {
+    "build": "vite build && vite build --mode iife && tes-tsc tsconfig.build.json && node ../../scripts/check-public-types.mjs && node ../../scripts/check-built-css.mjs",
+    "typecheck": "tes-tsc"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@teselia/shared": "workspace:*",
+    "@teselia/typecheck": "workspace:*",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
