@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Proposed, waiting for approval |
+| **Status** | Approved on 2026-12-25 |
 | **Date** | 2026-12-25 |
 | **Target release** | `1.0.0` on 2027-02-10 |
 | **Custom element** | `<tes-amount>` |
@@ -70,7 +70,7 @@ The text is read as a whole, never character by character. Two reasons make this
 - People paste amounts written in other countries.
 - ✅ Checked: with the Spanish keyboard layout of Windows, **the decimal key of the numeric keypad types a point**, although Spanish uses a comma. `12.50` has to work there.
 
-First, spaces, apostrophes, and the symbol or code of the field's own currency are removed. `EUR 1 234,50` is fine; another currency is an error. Arabic digits and separators are understood. Then:
+First, the symbol or code of the field's own currency is removed. `EUR 1 234,50` is fine; another currency is an error. Arabic digits and separators are understood, and spaces and apostrophes can only separate thousands: `12 50` is an error, not 1250. Then:
 
 | Points and commas | Reading | Example, in Spanish with EUR |
 | --- | --- | --- |
@@ -110,8 +110,8 @@ First, spaces, apostrophes, and the symbol or code of the field's own currency a
 
 - A string with a point and always the decimals of the currency: `1234.50`, `1234` for yen, `1234.500` for Kuwaiti dinars. It is empty when the text cannot be read.
 - **It is a string, not a number**, so it never has rounding errors. Because the decimals are always there, payment services that want cents get them by removing the point: `Number(value.replace('.', ''))`. The docs show it.
-- Up to 15 digits, decimals included. Beyond that, JavaScript numbers stop being exact.
-- `value` accepts the same format, with fewer decimals or a number too: `12.5` becomes `12.50`. Anything else becomes `''`, with a console warning in development.
+- Up to 15 digits, decimals included. Beyond that, JavaScript numbers stop being exact. A longer amount gets the error of `max`.
+- `value` accepts the same format, with fewer decimals or a number too: `12.5` becomes `12.50`. An amount with more decimals than the currency has stays visible, with its error. Anything else becomes `''`, with a console warning in development.
 - If `currency`, `decimals` or the page's language changes, the amount is written again from its value, never read again from the text. If it does not fit any more (`12.50` in yen), the text stays, with its error.
 - The raw text is the restore state, so going back in history also brings an unfinished amount back.
 
@@ -182,7 +182,7 @@ One message at a time, checked in this order. Errors wait until focus leaves the
 | `value` | `defaultValue` | `string` | `''` | Initial amount. `form.reset()` restores it. |
 | — | `value` | `string` | `''` | Current amount, such as `1234.50`, or `''`. |
 | `hint` | `hint` | `string` | — | Help text. |
-| `min` / `max` | `min` / `max` | `string` | `0` / — | Limits, both included. |
+| `min` / `max` | `min` / `max` | `string` | — | Limits, both included. |
 | `decimals` | `decimals` | `number` | from the currency | Number of decimals, from 0 to 4. |
 | `autocomplete` | `autocomplete` | `'transaction-amount' \| 'off'` | `'off'` | See D10. |
 | `required` | `required` | `boolean` | `false` | The value must not be empty. |
