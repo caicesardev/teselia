@@ -6,6 +6,7 @@ const manifest = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8
 const installable = new Set([...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {})])
 
 const importSpecifiers = /(?:from\s+|import\s*\(\s*|import\s+)['"]([^'"]+)['"]/g
+const hasExtension = (specifier) => /\.(js|vue)$/.test(specifier)
 const packageName = (specifier) => specifier.split('/').slice(0, specifier.startsWith('@') ? 2 : 1).join('/')
 
 function declarationFile(fromFile, specifier) {
@@ -30,6 +31,7 @@ while (pending.length > 0) {
       const target = declarationFile(file, specifier)
       if (target) pending.push(target)
       else problems.push(`${file}: cannot find declarations for '${specifier}'`)
+      if (!hasExtension(specifier)) problems.push(`${file}: '${specifier}' needs an extension for \`nodenext\` projects`)
     } else if (!installable.has(packageName(specifier))) {
       problems.push(`${file}: imports '${specifier}', which consumers of ${manifest.name} cannot install`)
     }
