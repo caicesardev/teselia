@@ -1,6 +1,6 @@
 {
   "name": "@teselia/date",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Accessible input for a date people already know, such as a date of birth, shipped as a framework-agnostic Web Component. Three labelled fields in the order of the page language, no calendar. WCAG 2.2 AA by default.",
   "keywords": [
     "date",
