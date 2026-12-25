@@ -29,6 +29,10 @@ describe('filterCountries', () => {
       expect(codes(filterCountries(english, 'aland'))).toContain('AX')
     })
 
+    it('finds letters that have no separate accent, such as ø', () => {
+      expect(codes(filterCountries(listCountries('da'), 'ostrig', 'da'))).toEqual(['AT'])
+    })
+
     it('matches any word of the name', () => {
       expect(codes(filterCountries(english, 'kingdom'))).toContain('GB')
     })

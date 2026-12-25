@@ -68,6 +68,14 @@ const components = [
     released: true,
     summary: 'Input for an amount of money. Reads it the way people write it, and never guesses when it is ambiguous.',
   },
+  {
+    name: 'Select',
+    tag: '<tes-select>',
+    link: '/select',
+    status: 'In development',
+    released: false,
+    summary: 'Select with search for long lists. Finds an option by any part of its name, and never submits another one in silence.',
+  },
 ]
 </script>
 

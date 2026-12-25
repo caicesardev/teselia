@@ -9,6 +9,7 @@ const passwordSource = fileURLToPath(new URL('../../packages/password/src/index.
 const dateSource = fileURLToPath(new URL('../../packages/date/src/index.ts', import.meta.url))
 const fileSource = fileURLToPath(new URL('../../packages/file/src/index.ts', import.meta.url))
 const amountSource = fileURLToPath(new URL('../../packages/amount/src/index.ts', import.meta.url))
+const selectSource = fileURLToPath(new URL('../../packages/select/src/index.ts', import.meta.url))
 
 export default defineConfig({
   lang: 'en',
@@ -38,6 +39,7 @@ export default defineConfig({
         '@teselia/date': dateSource,
         '@teselia/file': fileSource,
         '@teselia/amount': amountSource,
+        '@teselia/select': selectSource,
       },
     },
   },
@@ -50,6 +52,7 @@ export default defineConfig({
       { text: 'Date', link: '/date' },
       { text: 'File', link: '/file' },
       { text: 'Amount', link: '/amount' },
+      { text: 'Select', link: '/select' },
     ],
 
     sidebar: [
@@ -62,6 +65,7 @@ export default defineConfig({
           { text: 'Date', link: '/date' },
           { text: 'File', link: '/file' },
           { text: 'Amount', link: '/amount' },
+          { text: 'Select', link: '/select' },
         ],
       },
     ],
