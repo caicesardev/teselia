@@ -408,9 +408,9 @@ Manual testing:
 | --- | --- | --- |
 | Keyboard only | Chromium, Firefox (Windows) | Passed, with real key presses sent by a script. |
 | 200% and 400% zoom, 320px width, text spacing | Chromium | Passed. Checked at 640px and 320px wide (the width 200% and 400% zoom leave on a 1280px screen) and with the WCAG 1.4.12 text spacing override: nothing clipped and no horizontal scroll. |
-| High contrast mode | Edge (Windows) | Not tested yet. Passed in Chromium with emulated `forced-colors`. |
-| NVDA | Firefox, Brave (Windows) | Not tested yet |
-| Numeric keypad and birthday autofill | Safari (iOS) | Not tested yet |
+| High contrast mode | Edge (Windows) | In progress. Passed in Chromium with emulated `forced-colors`. |
+| NVDA | Firefox, Brave (Windows) | In progress |
+| Numeric keypad and birthday autofill | Safari (iOS) | In progress |
 | VoiceOver | Safari (iOS) | Not tested yet |
 
 The full specification is in the [design document](https://github.com/caicesardev/teselia/blob/main/design/date.md#5-accessibility-specification).
