@@ -3,7 +3,7 @@ export interface OptionGroup {
   label: string
 }
 
-export interface SelectOption {
+export interface ListOption {
   key: string
   value: string
   label: string
@@ -16,18 +16,14 @@ export interface SelectOption {
 export interface OptionSection {
   key: string
   group: OptionGroup | null
-  options: SelectOption[]
+  options: ListOption[]
 }
 
-export function findOption(options: readonly SelectOption[], value: string): SelectOption | undefined {
+export function findOption(options: readonly ListOption[], value: string): ListOption | undefined {
   return value ? options.find((option) => option.value === value) : undefined
 }
 
-export function defaultValueOf(options: readonly SelectOption[]): string {
-  return options.find((option) => option.selectedByDefault)?.value ?? ''
-}
-
-export function splitIntoSections(options: readonly SelectOption[]): OptionSection[] {
+export function splitIntoSections(options: readonly ListOption[]): OptionSection[] {
   const sections: OptionSection[] = []
   for (const option of options) {
     const last = sections.at(-1)

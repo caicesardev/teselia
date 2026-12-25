@@ -1,7 +1,7 @@
-import type { OptionGroup, SelectOption } from './core/options'
+import type { OptionGroup, ListOption } from './options'
 
 const keys = new WeakMap<Element, string>()
-const elements = new WeakMap<SelectOption, HTMLOptionElement>()
+const elements = new WeakMap<ListOption, HTMLOptionElement>()
 let lastKey = 0
 
 export const OBSERVED_OPTION_CHANGES: MutationObserverInit = {
@@ -12,11 +12,11 @@ export const OBSERVED_OPTION_CHANGES: MutationObserverInit = {
   attributeFilter: ['value', 'label', 'disabled', 'selected', 'data-keywords'],
 }
 
-export function readOptions(host: HTMLElement): SelectOption[] {
+export function readOptions(host: HTMLElement): ListOption[] {
   return Array.from(host.querySelectorAll('option')).filter(hasValue).map(readOption)
 }
 
-export function elementOfOption(option: SelectOption | undefined): HTMLOptionElement | null {
+export function elementOfOption(option: ListOption | undefined): HTMLOptionElement | null {
   return option ? (elements.get(option) ?? null) : null
 }
 
@@ -24,9 +24,9 @@ function hasValue(element: HTMLOptionElement): boolean {
   return element.value !== ''
 }
 
-function readOption(element: HTMLOptionElement): SelectOption {
+function readOption(element: HTMLOptionElement): ListOption {
   const group = element.closest('optgroup')
-  const option: SelectOption = {
+  const option: ListOption = {
     key: keyOf(element),
     value: element.value,
     label: element.label.trim(),

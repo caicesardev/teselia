@@ -5,6 +5,7 @@
     "customConditions": [],
     "allowImportingTsExtensions": false,
     "declaration": true,
+    "stripInternal": true,
     "emitDeclarationOnly": true,
     "outDir": "dist",
     "rootDir": "src"

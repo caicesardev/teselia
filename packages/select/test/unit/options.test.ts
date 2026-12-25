@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { type SelectOption, defaultValueOf, findOption, splitIntoSections } from '../../src/core/options'
+import { type ListOption, findOption, splitIntoSections } from '@teselia/shared'
+import { defaultValueOf } from '../../src/core/choice'
 import { optionOf } from '../support/options'
 
 const andalusia = { key: 'g1', label: 'Andalusia' }
@@ -14,7 +15,7 @@ describe('findOption', () => {
 
   it('finds nothing for an unknown or empty value', () => {
     expect(findOption(options, 'PT')).toBeUndefined()
-    expect(findOption([{ ...options[0], value: '' } as SelectOption], '')).toBeUndefined()
+    expect(findOption([{ ...options[0], value: '' } as ListOption], '')).toBeUndefined()
   })
 })
 
@@ -29,7 +30,7 @@ describe('defaultValueOf', () => {
 })
 
 describe('splitIntoSections', () => {
-  const describeSections = (options: SelectOption[]) =>
+  const describeSections = (options: ListOption[]) =>
     splitIntoSections(options).map(({ group, options }) => [group?.label ?? null, options.map(({ label }) => label)])
 
   it('puts options without a group in one section', () => {
