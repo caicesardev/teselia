@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { type SelectOption, splitIntoSections } from '../../src/core/options'
-import { normalizeForSearch, searchSections, toSearchable } from '../../src/core/search'
+import { type ListOption, normalizeForSearch, searchSections, splitIntoSections, toSearchable } from '@teselia/shared'
 import { optionOf } from '../support/options'
 
-function search(options: SelectOption[], query: string, locale = 'en'): string[][] {
+function search(options: ListOption[], query: string, locale = 'en'): string[][] {
   const searchables = new Map(options.map((option) => [option, toSearchable(option, locale)] as const))
   return searchSections(splitIntoSections(options), searchables, query, locale).map(({ options }) =>
     options.map(({ label }) => label),

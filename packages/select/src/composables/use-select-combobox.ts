@@ -1,8 +1,6 @@
-import { type Announcer, useCombobox } from '@teselia/shared'
+import { type Announcer, findOption, useCombobox, useOptionSearch } from '@teselia/shared'
 import { type ComputedRef, type Ref, computed, ref, watch } from 'vue'
-import { type Choice, NO_CHOICE, choiceFromAutofill, choiceFromText, findOptionByFullName } from '../core/choice'
-import { type SelectOption, findOption, splitIntoSections } from '../core/options'
-import { searchSections, toSearchable } from '../core/search'
+import { type Choice, NO_CHOICE, choiceFromAutofill, choiceFromText } from '../core/choice'
 import type { TesSelectElement } from '../element'
 import type { ResolvedTesSelectProps } from '../props'
 
@@ -29,7 +27,7 @@ export function useSelectCombobox(options: SelectComboboxOptions) {
     visibleKeys: (): string[] => availableOptions.value.map((option) => option.key),
     selectedKey: () => selected.value?.key ?? null,
     selectedText: () => selected.value?.label ?? '',
-    resultsMessage: (): string => resultsMessage(),
+    resultsMessage: (): string => describeResults(props),
     isReadonly: () => props.readonly,
     isDisabled: () => state.disabledByForm,
     choose: chooseKey,
@@ -42,27 +40,14 @@ export function useSelectCombobox(options: SelectComboboxOptions) {
     const { choice } = host
     return 'value' in choice ? findOption(state.options, choice.value) : undefined
   })
-  const allSections = computed(() => splitIntoSections(state.options))
-  const searchables = computed(
-    () => new Map(state.options.map((option) => [option, toSearchable(option, locale.value)] as const)),
-  )
-  const sections = computed(() =>
-    query.value ? searchSections(allSections.value, searchables.value, query.value, locale.value) : allSections.value,
-  )
-  const availableOptions = computed(() =>
-    sections.value.flatMap((section) => section.options).filter((option) => !option.disabled),
-  )
-  const hasOptions = computed(() => sections.value.length > 0)
-
-  function resultsMessage(): string {
-    const [first, ...others] = availableOptions.value
-    if (!first) return props.textNoResults
-    if (others.length === 0) return props.textResult.replaceAll('{option}', () => first.label)
-    return props.textResults.replaceAll('{count}', String(availableOptions.value.length))
-  }
+  const { sections, availableOptions, hasOptions, findAvailable, intendedOption, describeResults } = useOptionSearch({
+    options: () => state.options,
+    query: () => query.value,
+    locale,
+  })
 
   function chooseKey(key: string): void {
-    const option = availableOptions.value.find((candidate) => candidate.key === key)
+    const option = findAvailable(key)
     if (option) choose({ value: option.value })
   }
 
@@ -93,12 +78,6 @@ export function useSelectCombobox(options: SelectComboboxOptions) {
     event.preventDefault()
     const key = highlightedKey.value ?? intendedOption()?.key
     if (key) chooseKey(key)
-  }
-
-  function intendedOption(): SelectOption | undefined {
-    if (!query.value) return undefined
-    const onlyResult = availableOptions.value.length === 1 ? availableOptions.value[0] : undefined
-    return onlyResult ?? findOptionByFullName(query.value, state.options, locale.value)
   }
 
   function updateFromInput(event: Event): void {

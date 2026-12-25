@@ -1,11 +1,11 @@
+import { type ListOption, OBSERVED_OPTION_CHANGES, elementOfOption, findOption, readOptions } from '@teselia/shared'
 import { defineCustomElement, markRaw, reactive } from 'vue'
 import TesSelectComponent from './TesSelect.ce.vue'
-import { type Choice, restoreChoice } from './core/choice'
-import { type SelectOption, defaultValueOf, findOption } from './core/options'
-import { OBSERVED_OPTION_CHANGES, elementOfOption, readOptions } from './read-options'
+import { type Choice, defaultValueOf, restoreChoice } from './core/choice'
 
+/** @internal */
 export interface TesSelectState {
-  options: SelectOption[]
+  options: ListOption[]
   valueAttribute: string | null
   choice: Choice | null
   disabledByForm: boolean
@@ -24,6 +24,7 @@ export class TesSelectElement extends VueTesSelect {
 
   readonly internals: ElementInternals
 
+  /** @internal */
   readonly state: TesSelectState = reactive({
     options: [],
     valueAttribute: null,
@@ -43,6 +44,7 @@ export class TesSelectElement extends VueTesSelect {
     this.updateOptions()
   }
 
+  /** @internal */
   get choice(): Choice {
     return this.state.choice ?? { value: this.state.valueAttribute ?? defaultValueOf(this.state.options) }
   }
@@ -143,7 +145,7 @@ export class TesSelectElement extends VueTesSelect {
     if (typeof saved === 'string') this.state.choice = restoreChoice(saved)
   }
 
-  private get chosenOption(): SelectOption | undefined {
+  private get chosenOption(): ListOption | undefined {
     this.readPendingOptions()
     const { choice } = this
     return 'value' in choice ? findOption(this.state.options, choice.value) : undefined
