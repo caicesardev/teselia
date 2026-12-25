@@ -90,9 +90,9 @@ The [editable combobox with list autocomplete](https://www.w3.org/WAI/ARIA/apg/p
 
 ### D5. How the search works
 
-- Upper case, accents and punctuation are ignored. A few letters that Unicode does not separate into a letter and an accent are mapped by hand: `ł`, `ø`, `đ`, `ß`, `æ`, `œ` and the Turkish `ı`.
+- Upper case, accents and punctuation are ignored. A few letters that Unicode does not separate into a letter and an accent are mapped by hand: `ł`, `ø`, `đ`, `ß`, `æ`, `œ` and the Turkish `ı`. This lives in the shared code, so phone finds them too.
 - **Every typed word has to appear in the option**, in any order: `korea south` works too.
-- Options that start with the text go first, then those with a word that starts with it, then the rest. Within each step, the order of the page is kept.
+- An exact name or keyword goes first, then the options that start with the text, then those with a word that starts with it, then the rest. Within each step, the order of the page is kept.
 - With groups, each group keeps its place and its title, and groups with no results disappear.
 - `data-keywords` adds other names people use: `<option value="NL" data-keywords="Holland">Netherlands</option>`. Values are not searched, because they are often internal codes.
 
@@ -111,6 +111,8 @@ The [editable combobox with list autocomplete](https://www.w3.org/WAI/ARIA/apg/p
 
 - **Nothing is chosen while searching.** Opening the list highlights the current option, or the first one, but the highlight alone does not count: `Tab` only chooses it if the person moved it.
 - **The seventh row is the important one.** With Madrid chosen, someone types `Barc` and leaves. Restoring Madrid in silence would submit Madrid to someone who thinks they changed it. Clearing the text would lose what they wrote. An error is the only honest answer.
+- **The text that stays can be corrected.** It is selected when the field gets focus, so typing replaces it, but the arrows and `End` keep it. Opening the list shows its results. `Escape` during a new search goes back to it, and `Escape` with the list closed deletes it.
+- `Enter` with the full name of an option chooses it even when there are more results: `Niger` and `Nigeria`.
 - `Enter` with the list closed submits the form, as in any text field. While the list is open, it never does.
 
 ### D7. Value
@@ -292,13 +294,13 @@ As in the last three components, it does not block the release: what is not fini
 
 ### Definition of done for `1.0.0`
 
-- [ ] Everything in §3 "In" is implemented.
-- [ ] The shared combobox code is used by phone, with its tests unchanged.
-- [ ] Unit tests cover the search (accents, several words, order, groups, keywords) and every row of D6.
-- [ ] Browser tests cover options that arrive late, change or disappear, keyboard, pointer, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
-- [ ] axe reports zero violations in every rendered state.
-- [ ] The manual testing matrix (§5.4) is on the docs page, with its results or as in progress.
-- [ ] Bundle size measured and published in the README and docs.
+- [x] Everything in §3 "In" is implemented.
+- [x] The shared combobox code is used by phone, with its tests unchanged.
+- [x] Unit tests cover the search (accents, several words, order, groups, keywords) and every row of D6.
+- [x] Browser tests cover options that arrive late, change or disappear, keyboard, pointer, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
+- [x] axe reports zero violations in every rendered state.
+- [x] The manual testing matrix (§5.4) is on the docs page, with its results or as in progress.
+- [x] Bundle size measured and published in the README and docs.
 - [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page and in a clean `nodenext` project.
 - [ ] `@teselia/select@1.0.0` published to npm (only after explicit approval).
 

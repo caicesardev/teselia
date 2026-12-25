@@ -18,6 +18,7 @@
     "@teselia/file": "workspace:^",
     "@teselia/otp": "workspace:^",
     "@teselia/password": "workspace:^",
-    "@teselia/phone": "workspace:^"
+    "@teselia/phone": "workspace:^",
+    "@teselia/select": "workspace:^"
   }
 }

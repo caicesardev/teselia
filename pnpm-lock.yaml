@@ -53,6 +53,9 @@ importers:
       '@teselia/phone':
         specifier: workspace:^
         version: link:../packages/phone
+      '@teselia/select':
+        specifier: workspace:^
+        version: link:../packages/select
     devDependencies:
       typescript:
         specifier: ~6.0.3
@@ -174,6 +177,27 @@ importers:
       libphonenumber-js:
         specifier: ^1.13.19
         version: 1.13.19
+    devDependencies:
+      '@teselia/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@teselia/typecheck':
+        specifier: workspace:*
+        version: link:../typecheck
+      '@vitejs/plugin-vue':
+        specifier: ^6.1.2
+        version: 6.1.2(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(yaml@2.9.1)
+      vue:
+        specifier: ^3.5.48
+        version: 3.5.48(typescript@6.0.3)
+
+  packages/select:
     devDependencies:
       '@teselia/shared':
         specifier: workspace:*

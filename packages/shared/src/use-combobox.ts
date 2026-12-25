@@ -14,6 +14,7 @@ export interface ComboboxOptions<Key extends string> {
   isReadonly: () => boolean
   isDisabled: () => boolean
   choose: (key: Key) => void
+  textToKeep?: () => string | null
 }
 
 export function useCombobox<Key extends string>(options: ComboboxOptions<Key>) {
@@ -34,10 +35,14 @@ export function useCombobox<Key extends string>(options: ComboboxOptions<Key>) {
     isOpen.value = true
   }
 
-  function closeAndRestoreSelection(): void {
-    query.value = null
+  function close(): void {
     highlightedKey.value = null
     isOpen.value = false
+  }
+
+  function closeAndRestoreSelection(): void {
+    query.value = options.textToKeep?.() ?? null
+    close()
   }
 
   function moveHighlight(direction: Direction): void {
@@ -135,7 +140,7 @@ export function useCombobox<Key extends string>(options: ComboboxOptions<Key>) {
   }
 
   function announceResults(currentQuery: string | null): void {
-    if (currentQuery === null) announcer.clear()
+    if (currentQuery === null || !isOpen.value) announcer.clear()
     else announcer.announceOnceTypingPauses(options.resultsMessage)
   }
 
@@ -149,6 +154,7 @@ export function useCombobox<Key extends string>(options: ComboboxOptions<Key>) {
     highlightedKey,
     highlightedOptionId,
     optionId,
+    close,
     closeAndRestoreSelection,
     selectTextSoTypingReplacesIt,
     focusWithoutPlacingCaret,

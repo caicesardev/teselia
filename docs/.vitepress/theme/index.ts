@@ -4,6 +4,7 @@ import '@teselia/file'
 import '@teselia/otp'
 import '@teselia/password'
 import '@teselia/phone'
+import '@teselia/select'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AmountDemo from './components/AmountDemo.vue'
@@ -13,6 +14,7 @@ import FileDemo from './components/FileDemo.vue'
 import OtpDemo from './components/OtpDemo.vue'
 import PasswordDemo from './components/PasswordDemo.vue'
 import PhoneDemo from './components/PhoneDemo.vue'
+import SelectDemo from './components/SelectDemo.vue'
 import './custom.css'
 import './demo.css'
 
@@ -26,5 +28,6 @@ export default {
     app.component('OtpDemo', OtpDemo)
     app.component('PasswordDemo', PasswordDemo)
     app.component('PhoneDemo', PhoneDemo)
+    app.component('SelectDemo', SelectDemo)
   },
 } satisfies Theme
