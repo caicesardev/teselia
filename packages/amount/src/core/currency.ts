@@ -24,6 +24,8 @@ export function decimalsOfCurrency(currency: string | undefined): number {
   return UNUSUAL_DECIMALS.get(currency ?? '') ?? USUAL_DECIMALS
 }
 
-export function isDecimalCount(decimals: number | undefined): decimals is number {
-  return Number.isInteger(decimals) && (decimals as number) >= 0 && (decimals as number) <= MAX_DECIMALS
+export function parseDecimals(decimals: number | string | null | undefined): number | undefined {
+  const count = Number.parseFloat(String(decimals))
+  const isValid = count === Number(decimals) && Number.isInteger(count) && count >= 0 && count <= MAX_DECIMALS
+  return isValid ? count : undefined
 }

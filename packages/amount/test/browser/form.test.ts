@@ -96,6 +96,14 @@ describe('value', () => {
     expect(inputOf(el).value).toBe('1,234')
   })
 
+  it('accepts the decimals as a text, like Vue templates give them', async () => {
+    const el = await renderAmount('lang="en"')
+    Object.assign(el, { decimals: '0' })
+    await typeAndLeave(el, '12.50')
+
+    await expect.poll(() => el.validationMessage).toBe('Enter the amount without decimals')
+  })
+
   it('is restored by the browser, readable or not', async () => {
     const el = await renderAmount('lang="es"')
 

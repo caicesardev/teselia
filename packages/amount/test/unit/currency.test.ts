@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decimalsOfCurrency, isDecimalCount, parseCurrency } from '../../src/core/currency'
+import { decimalsOfCurrency, parseCurrency, parseDecimals } from '../../src/core/currency'
 
 describe('parseCurrency', () => {
   it.each([
@@ -29,16 +29,13 @@ describe('decimalsOfCurrency', () => {
   })
 })
 
-describe('isDecimalCount', () => {
-  it.each([
-    [0, true],
-    [4, true],
-    [5, false],
-    [-1, false],
-    [1.5, false],
-    [Number.NaN, false],
-    [undefined, false],
-  ])('says %s for %s', (decimals, expected) => {
-    expect(isDecimalCount(decimals)).toBe(expected)
+describe('parseDecimals', () => {
+  it.each([0, 4])('takes %s, also as a text', (decimals) => {
+    expect(parseDecimals(decimals)).toBe(decimals)
+    expect(parseDecimals(String(decimals))).toBe(decimals)
+  })
+
+  it.each([5, -1, 1.5, Number.NaN, undefined, null, '', ' ', '2 decimals'])('ignores %j', (decimals) => {
+    expect(parseDecimals(decimals)).toBeUndefined()
   })
 })

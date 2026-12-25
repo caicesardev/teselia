@@ -21,11 +21,8 @@ const SEPARATOR = /[\s.-]/
 
 export function resolveLength(value: unknown): number {
   const length = Number(value)
-  return isValidLength(length) ? length : DEFAULT_LENGTH
-}
-
-export function isValidLength(value: unknown): boolean {
-  return Number.isInteger(value) && (value as number) >= MIN_LENGTH && (value as number) <= MAX_LENGTH
+  const isValid = Number.isInteger(length) && length >= MIN_LENGTH && length <= MAX_LENGTH
+  return isValid ? length : DEFAULT_LENGTH
 }
 
 export function resolveType(value: unknown): CodeType {

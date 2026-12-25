@@ -113,6 +113,15 @@ describe('length', () => {
     expect(el.value).toBe('1234')
   })
 
+  it('accepts the length as a text, like Vue templates give it, without a warning of its own', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const el = await renderOtp('')
+    Object.assign(el, { length: '4' })
+
+    await expect.poll(() => cellCount(el)).toBe(4)
+    expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('[tes-otp]'))
+  })
+
   it('falls back to 6 with a warning for an invalid length', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 

@@ -1,3 +1,4 @@
+import { positiveIntegerOrNull } from '@teselia/shared'
 import { computed, watchEffect } from 'vue'
 import { isValidToken, splitAccept } from '../core/accept'
 import type { ResolvedTesFileProps } from '../props'
@@ -22,8 +23,4 @@ export function useLimits(props: ResolvedTesFileProps) {
   }
 
   return { maxSize, maxFiles }
-}
-
-function positiveIntegerOrNull(value: number | undefined): number | null {
-  return Number.isInteger(value) && Number(value) > 0 ? Number(value) : null
 }
