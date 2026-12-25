@@ -258,13 +258,13 @@ A native text field. `Enter` submits the form, and everything else is the platfo
 
 ### Definition of done for `1.0.0`
 
-- [ ] Everything in §3 "In" is implemented.
-- [ ] Unit tests cover every row of D4 with several languages, currencies with 0, 2, 3 and 4 decimals, and removing the separators while editing.
-- [ ] The list of decimals is checked against the published ISO 4217 table.
-- [ ] Browser tests cover typing, pasting, formatting, focus, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
-- [ ] axe reports zero violations in every rendered state.
+- [x] Everything in §3 "In" is implemented.
+- [x] Unit tests cover every row of D4 with several languages, currencies with 0, 2, 3 and 4 decimals, and removing the separators while editing.
+- [x] The list of decimals is checked against the published ISO 4217 table.
+- [x] Browser tests cover typing, pasting, formatting, focus, errors, events, form lifecycle and theming in Chromium, Firefox and WebKit.
+- [x] axe reports zero violations in every rendered state.
 - [ ] The manual testing matrix (§5.4) is completed, and results are on the docs page. It does not block the release: what is not finished is marked as in progress.
-- [ ] Bundle size measured and published in the README and docs.
+- [x] Bundle size measured and published in the README and docs.
 - [ ] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page.
 - [ ] `@teselia/amount@1.0.0` published to npm (only after explicit approval).
 

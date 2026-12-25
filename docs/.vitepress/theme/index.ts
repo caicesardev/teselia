@@ -1,3 +1,4 @@
+import '@teselia/amount'
 import '@teselia/date'
 import '@teselia/file'
 import '@teselia/otp'
@@ -5,6 +6,7 @@ import '@teselia/password'
 import '@teselia/phone'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import AmountDemo from './components/AmountDemo.vue'
 import ComponentGrid from './components/ComponentGrid.vue'
 import DateDemo from './components/DateDemo.vue'
 import FileDemo from './components/FileDemo.vue'
@@ -17,6 +19,7 @@ import './demo.css'
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
+    app.component('AmountDemo', AmountDemo)
     app.component('ComponentGrid', ComponentGrid)
     app.component('DateDemo', DateDemo)
     app.component('FileDemo', FileDemo)

@@ -60,6 +60,14 @@ const components = [
     released: true,
     summary: 'Field to attach files to a form. A translatable button, an optional drop area and a list to remove files one by one.',
   },
+  {
+    name: 'Amount',
+    tag: '<tes-amount>',
+    link: '/amount',
+    status: 'In development',
+    released: false,
+    summary: 'Input for an amount of money. Reads it the way people write it, and never guesses when it is ambiguous.',
+  },
 ]
 </script>
 

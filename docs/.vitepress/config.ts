@@ -8,6 +8,7 @@ const otpSource = fileURLToPath(new URL('../../packages/otp/src/index.ts', impor
 const passwordSource = fileURLToPath(new URL('../../packages/password/src/index.ts', import.meta.url))
 const dateSource = fileURLToPath(new URL('../../packages/date/src/index.ts', import.meta.url))
 const fileSource = fileURLToPath(new URL('../../packages/file/src/index.ts', import.meta.url))
+const amountSource = fileURLToPath(new URL('../../packages/amount/src/index.ts', import.meta.url))
 
 export default defineConfig({
   lang: 'en',
@@ -36,6 +37,7 @@ export default defineConfig({
         '@teselia/password': passwordSource,
         '@teselia/date': dateSource,
         '@teselia/file': fileSource,
+        '@teselia/amount': amountSource,
       },
     },
   },
@@ -47,6 +49,7 @@ export default defineConfig({
       { text: 'Password', link: '/password' },
       { text: 'Date', link: '/date' },
       { text: 'File', link: '/file' },
+      { text: 'Amount', link: '/amount' },
     ],
 
     sidebar: [
@@ -58,6 +61,7 @@ export default defineConfig({
           { text: 'Password', link: '/password' },
           { text: 'Date', link: '/date' },
           { text: 'File', link: '/file' },
+          { text: 'Amount', link: '/amount' },
         ],
       },
     ],
