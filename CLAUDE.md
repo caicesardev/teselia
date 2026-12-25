@@ -131,13 +131,13 @@ Summary: `<tes-password>`, a native `<input>` in the **light DOM** (not shadow D
 
 Accessible input for a date people already know. **`design/date.md` is the source of truth.**
 
-Summary: `<tes-date>`, three text fields (day, month, year) in the shadow DOM, no calendar. Field order and names come from the page language through `Intl`, always Gregorian. The value is `YYYY-MM-DD`. Focus never moves by itself, and two-digit years are an error. **Released `1.0.0` on 2026-12-24**, ahead of the 2027-01-20 target, together with `@teselia/phone` `1.0.4`, `@teselia/otp` `1.0.3` and `@teselia/password` `1.0.2`. Manual testing with NVDA, high contrast in Edge and Safari on iOS is still pending (#170), and VoiceOver too (#27).
+Summary: `<tes-date>`, three text fields (day, month, year) in the shadow DOM, no calendar. Field order and names come from the page language through `Intl`, always Gregorian. The value is `YYYY-MM-DD`. Focus never moves by itself, and two-digit years are an error. **Released `1.0.0` on 2026-12-24**, ahead of the 2027-01-20 target, together with `@teselia/phone` `1.0.4`, `@teselia/otp` `1.0.3` and `@teselia/password` `1.0.2`. Manual testing with NVDA, high contrast in Edge and Safari on iOS is in progress (#170), and VoiceOver is still pending (#27).
 
 ## Fifth component: `@teselia/file`
 
 Accessible field to attach files to a form. **`design/file.md` is the source of truth.**
 
-Summary: `<tes-file>`, a real button in front of a hidden native file input, an optional drop area and a list with a "Remove" button per file. Choosing again adds instead of replacing. A file with a problem stays in the list with its error and blocks the submission. It does not upload anything. **Released `1.0.0` on 2026-12-25**, ahead of the 2027-01-27 target. Manual testing with NVDA, high contrast in Edge and Safari on iOS is still pending (#195), and VoiceOver too (#27).
+Summary: `<tes-file>`, a real button in front of a hidden native file input, an optional drop area and a list with a "Remove" button per file. Choosing again adds instead of replacing. A file with a problem stays in the list with its error and blocks the submission. It does not upload anything. **Released `1.0.0` on 2026-12-25**, ahead of the 2027-01-27 target. Manual testing with NVDA, high contrast in Edge and Safari on iOS is in progress (#195), and VoiceOver is still pending (#27).
 
 **Before any release, run `pnpm pack` in each component** to catch packing errors: the first `pnpm release` for these versions failed because `@teselia/shared` had no `version` for `workspace:*` (#107).
 

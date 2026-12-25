@@ -418,9 +418,9 @@ Manual testing:
 | Dropping files and folders | Brave, Firefox, Edge (Windows) | Passed, by hand from the file explorer. |
 | Keyboard only | Chromium, Firefox (Windows) | Passed, with real key presses sent by a script. |
 | 200% and 400% zoom, 320px width, text spacing | Chromium | Passed. Checked at 640px and 320px wide (the width 200% and 400% zoom leave on a 1280px screen) and with the WCAG 1.4.12 text spacing override: nothing in the component is clipped or goes out of the page. |
-| High contrast mode | Edge (Windows) | Not tested yet. Passed in Chromium with emulated `forced-colors`. |
-| NVDA | Firefox, Brave (Windows) | Not tested yet |
-| Photo library, camera and files | Safari (iOS) | Not tested yet |
+| High contrast mode | Edge (Windows) | In progress. Passed in Chromium with emulated `forced-colors`. |
+| NVDA | Firefox, Brave (Windows) | In progress |
+| Photo library, camera and files | Safari (iOS) | In progress |
 | VoiceOver | Safari (iOS) | Not tested yet |
 
 The full specification is in the [design document](https://github.com/caicesardev/teselia/blob/main/design/file.md#5-accessibility-specification).
