@@ -2,10 +2,6 @@
 
 Accessible select with search to choose several options from a long list: languages, specialities, provinces or categories. People find each option by typing any part of its name, see what they have chosen below the field, and the form submits one value per option, like a native `<select multiple>`.
 
-::: warning In development
-`@teselia/multiselect` is not published yet. Version `1.0.0` is planned for **March 24, 2027**, and the installation steps below will work from then on. The demo is the current build.
-:::
-
 Design decisions and the full accessibility specification are in the [design document](https://github.com/caicesardev/teselia/blob/main/design/multiselect.md).
 
 ## Demo
@@ -50,7 +46,7 @@ The npm build keeps Vue as a peer dependency, so apps that already use Vue don't
 
 | Build | Size (gzip) |
 | --- | --- |
-| npm, in an app that already uses Vue | 10.1 KB |
+| npm, in an app that already uses Vue | 10 KB |
 | CDN, including Vue | 34 KB |
 
 Importing the package registers the `<tes-multiselect>` element. If `tes-multiselect` is already taken on your page, register it under another name:

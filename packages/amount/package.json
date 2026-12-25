@@ -1,6 +1,6 @@
 {
   "name": "@teselia/amount",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Accessible input for an amount of money, shipped as a framework-agnostic Web Component. Reads amounts the way people write them, formats them in the page language and submits a plain value. WCAG 2.2 AA by default.",
   "keywords": [
     "amount",

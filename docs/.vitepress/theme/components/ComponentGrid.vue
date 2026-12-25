@@ -80,8 +80,8 @@ const components = [
     name: 'Multiselect',
     tag: '<tes-multiselect>',
     link: '/multiselect',
-    status: 'Coming Mar 24',
-    released: false,
+    status: 'v1.0',
+    released: true,
     summary: 'Choose several options from a long list. Searching only adds, and each chosen option has its own button to remove it.',
   },
 ]
