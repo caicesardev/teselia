@@ -8,7 +8,7 @@
           id="country"
           ref="combobox"
           role="combobox"
-          :value="comboboxText"
+          :value="text"
           :aria-label="textCountry"
           :aria-expanded="isOpen && hasOptions ? 'true' : 'false'"
           aria-controls="countries"
@@ -26,7 +26,7 @@
           @mousedown="focusWithoutPlacingCaret"
           @click="openFromPointer"
           @keydown="handleComboboxKeydown"
-          @input.stop="filterByTypedText"
+          @input.stop="searchTypedText"
           @blur="closeAndRestoreSelection"
         />
         <span class="toggle" aria-hidden="true" @click="toggleFromChevron">
@@ -79,7 +79,7 @@
             role="option"
             :aria-selected="country.code === state.country ? 'true' : 'false'"
             :part="country.code === state.country ? 'option option-selected' : 'option'"
-            :class="{ highlighted: country.code === highlightedCode }"
+            :class="{ highlighted: country.code === highlightedKey }"
             @click="selectCountry(country.code)"
           >
             <span class="option-name">{{ country.name }}</span> <span class="option-code">+{{ country.callingCode }}</span>
@@ -138,8 +138,8 @@ const {
   isOpen,
   hasOptions,
   sections,
-  comboboxText,
-  highlightedCode,
+  text,
+  highlightedKey,
   highlightedOptionId,
   optionId,
   selectCountry,
@@ -148,7 +148,7 @@ const {
   focusWithoutPlacingCaret,
   openFromPointer,
   handleKeydown: handleComboboxKeydown,
-  filterByTypedText,
+  searchTypedText,
   toggleFromChevron,
 } = useCountryCombobox({
   props,
@@ -196,4 +196,5 @@ useCustomStates(internals, () => ({
 </script>
 
 <style src="@teselia/shared/base.css"></style>
+<style src="@teselia/shared/combobox.css"></style>
 <style src="./tes-phone.css"></style>
