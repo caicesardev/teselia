@@ -4,7 +4,7 @@
 | --- | --- |
 | **Status** | Approved on 2026-12-25 |
 | **Date** | 2026-12-25 |
-| **Target release** | `1.0.0` on 2027-03-24 |
+| **Target release** | `1.0.0` on 2027-03-24. **Released on 2026-12-25.** |
 | **Custom element** | `<tes-multiselect>` |
 
 An accessible field to choose several options from a long list by typing part of their names: languages, specialities, provinces, categories. It is the search field of `<tes-select>`, with the chosen options below it, each with its own button to remove it. The form submits one value per chosen option, like a native `<select multiple>`.
@@ -289,7 +289,7 @@ As in the last components, it does not block the release: what is not finished i
 - [x] The manual testing matrix (§5.4) is on the docs page, with its results or as in progress.
 - [x] Bundle size measured and published in the README and docs.
 - [x] `pnpm pack` succeeds, and the built IIFE was checked in a plain HTML page and in a clean `nodenext` project.
-- [ ] `@teselia/multiselect@1.0.0` published to npm (only after explicit approval).
+- [x] `@teselia/multiselect@1.0.0` published to npm on 2026-12-25, after explicit approval (#254).
 
 ### Order of work
 
